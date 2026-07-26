@@ -88,7 +88,7 @@
     }
     .report-header h2 { margin: 0 0 12px; font-size: 25px; }
     .metadata { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: 14px; }
-    .page-stats, .update-stats {
+    .page-stats, .update-stats, .priority-stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
       gap: 10px;
@@ -97,6 +97,21 @@
     .stat { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #fafbfc; }
     .stat span { display: block; color: var(--muted); font-size: 12px; }
     .stat strong { display: block; margin-top: 3px; font-size: 22px; }
+    .priority-overview { margin-top: 20px; }
+    .priority-overview h3 { margin: 0; font-size: 16px; }
+    .priority-stat { border-left-width: 5px; }
+    .priority-stat.critical { border-left-color: var(--critical-text); }
+    .priority-stat.high { border-left-color: var(--high-text); }
+    .priority-stat.medium { border-left-color: var(--medium-text); }
+    .priority-stat.low { border-left-color: #98a2b3; }
+    .priority-stat .priority-badge { display: inline-block; }
+    .critical-page-links { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 12px; font-size: 13px; }
+    .critical-page-link { padding: 5px 9px; border: 1px solid #f5a29d; border-radius: 999px; background: var(--critical-bg); color: var(--critical-text); text-decoration: none; font-weight: 700; }
+    .critical-page-link:hover { background: #fecdca; }
+    .priority-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin-top: 12px; }
+    .priority-legend-item { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: #ffffff; }
+    .priority-legend-item .priority-badge { flex: 0 0 auto; min-width: 68px; text-align: center; }
+    .priority-legend-description { color: var(--muted); font-size: 12px; line-height: 1.45; }
     .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 15px; color: var(--muted); font-size: 13px; }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
     .legend-color { width: 13px; height: 13px; border: 1px solid var(--border); border-radius: 3px; }
@@ -143,9 +158,11 @@
     }
 
     .table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
-    .change-table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; background: var(--surface); }
-    .change-table col.type-priority { width: 170px; }
+    .change-table { width: 100%; min-width: 1410px; table-layout: fixed; border-collapse: collapse; background: var(--surface); }
+    .change-table col.priority { width: 130px; }
+    .change-table col.type { width: 150px; }
     .change-table col.page { width: 100px; }
+    .change-table col.title { width: 180px; }
     .change-table col.before, .change-table col.after { width: 245px; }
     .change-table col.focus { width: 240px; }
     .change-table col.action { width: 120px; }
@@ -174,6 +191,7 @@
     .page-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-weight: 700; }
     .expand-icon { display: inline-block; width: 1em; }
     .preview-list { display: grid; gap: 5px; }
+    .change-title { color: #25324a; font-size: 12px; font-weight: 700; line-height: 1.45; overflow-wrap: anywhere; }
     .preview-text {
       display: -webkit-box;
       overflow: hidden;
@@ -248,6 +266,7 @@
       content-visibility: auto;
       contain-intrinsic-size: 62px;
     }
+    .change-page-group { scroll-margin-top: 16px; }
     .page-heading { display: flex; align-items: center; gap: 10px; margin: 0; padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 18px; cursor: pointer; list-style: none; }
     .page-heading::-webkit-details-marker { display: none; }
     .page-section:not([open]) .page-heading { border-bottom: 0; }
@@ -275,20 +294,20 @@
       .sidebar { position: static; width: auto; }
       .page-links { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
       main { margin-left: 0; padding: 18px; }
-      .comparison-grid, .analysis-columns, .full-text-grid, .analysis-evidence-grid { grid-template-columns: 1fr; }
+      .comparison-grid, .analysis-columns, .full-text-grid, .analysis-evidence-grid, .priority-legend { grid-template-columns: 1fr; }
       .column { border-right: 0; border-bottom: 1px solid var(--border); }
       .column:last-child { border-bottom: 0; }
     }
   </style>
 </head>
-<body data-report-id="sprint3_before.pdf--sprint3_after.pdf--2026-07-26 11:02:45 東京 (標準時)">
+<body data-report-id="trpg_scenario_before_5000chars.pdf--trpg_scenario_after_5000chars.pdf--2026-07-26 21:41:08 東京 (標準時)">
   <div class="layout">
     <aside class="sidebar">
       <h1>ページ一覧</h1>
       <p class="sidebar-summary">
-        全5ページ<br>
-        変更あり 5ページ<br>
-        変更なし 0ページ
+        全8ページ<br>
+        変更あり 7ページ<br>
+        変更なし 1ページ
       </p>
       <div class="filter-controls" role="group" aria-label="ページ表示フィルター">
         <button class="filter-button active" type="button" data-page-filter="all" aria-pressed="true">全ページ</button>
@@ -298,9 +317,9 @@
         <a class="page-link changed" href="#page-1" data-page-jump data-changed="true">
           <span>Page 1</span>
 <span class="marker">●</span>        </a>
-        <a class="page-link changed" href="#page-2" data-page-jump data-changed="true">
+        <a class="page-link" href="#page-2" data-page-jump data-changed="false">
           <span>Page 2</span>
-<span class="marker">●</span>        </a>
+        </a>
         <a class="page-link changed" href="#page-3" data-page-jump data-changed="true">
           <span>Page 3</span>
 <span class="marker">●</span>        </a>
@@ -310,6 +329,15 @@
         <a class="page-link changed" href="#page-5" data-page-jump data-changed="true">
           <span>Page 5</span>
 <span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-6" data-page-jump data-changed="true">
+          <span>Page 6</span>
+<span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-7" data-page-jump data-changed="true">
+          <span>Page 7</span>
+<span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-8" data-page-jump data-changed="true">
+          <span>Page 8</span>
+<span class="marker">●</span>        </a>
       </nav>
     </aside>
 
@@ -317,16 +345,40 @@
       <header class="panel report-header">
         <h2>TRPGシナリオ更新差分レポート</h2>
         <div class="metadata">
-          <span><strong>変更前:</strong> sprint3_before.pdf</span>
-          <span><strong>変更後:</strong> sprint3_after.pdf</span>
-          <span><strong>生成日時:</strong> 2026-07-26 11:02:45 東京 (標準時)</span>
+          <span><strong>変更前:</strong> trpg_scenario_before_5000chars.pdf（形式: PDF）</span>
+          <span><strong>変更後:</strong> trpg_scenario_after_5000chars.pdf（形式: PDF）</span>
+          <span><strong>比較方式:</strong> ページ単位比較</span>
+          <span><strong>生成日時:</strong> 2026-07-26 21:41:08 東京 (標準時)</span>
         </div>
         <div class="page-stats" aria-label="比較結果">
-          <div class="stat"><span>総ページ数</span><strong>5</strong></div>
-          <div class="stat"><span>変更ページ</span><strong>5</strong></div>
+          <div class="stat"><span>総ページ数</span><strong>8</strong></div>
+          <div class="stat"><span>変更ページ</span><strong>7</strong></div>
           <div class="stat"><span>追加ページ</span><strong>0</strong></div>
           <div class="stat"><span>削除ページ</span><strong>0</strong></div>
         </div>
+        <section class="priority-overview" aria-labelledby="priority-overview-title">
+          <h3 id="priority-overview-title">優先度別変更ページ</h3>
+          <div class="priority-stats">
+            <div class="stat priority-stat critical"><span class="priority-badge critical">要確認</span><strong>5ページ</strong></div>
+            <div class="stat priority-stat high"><span class="priority-badge high">確認推奨</span><strong>1ページ</strong></div>
+            <div class="stat priority-stat medium"><span class="priority-badge medium">変更あり</span><strong>0ページ</strong></div>
+            <div class="stat priority-stat low"><span class="priority-badge low">軽微変更</span><strong>1ページ</strong></div>
+          </div>
+          <div class="critical-page-links" aria-label="要確認ページへのリンク">
+            <strong>要確認ページ:</strong>
+            <a class="critical-page-link" href="#kp-change-page-3">P3</a>
+            <a class="critical-page-link" href="#kp-change-page-5">P5</a>
+            <a class="critical-page-link" href="#kp-change-page-6">P6</a>
+            <a class="critical-page-link" href="#kp-change-page-7">P7</a>
+            <a class="critical-page-link" href="#kp-change-page-8">P8</a>
+          </div>
+          <div class="priority-legend" aria-label="優先度の意味">
+            <div class="priority-legend-item"><span class="priority-badge critical">要確認</span><span class="priority-legend-description">セッション進行や裁定に影響する可能性があります</span></div>
+            <div class="priority-legend-item"><span class="priority-badge high">確認推奨</span><span class="priority-legend-description">内容確認を推奨します</span></div>
+            <div class="priority-legend-item"><span class="priority-badge medium">変更あり</span><span class="priority-legend-description">変更内容を把握してください</span></div>
+            <div class="priority-legend-item"><span class="priority-badge low">軽微変更</span><span class="priority-legend-description">表現修正など</span></div>
+          </div>
+        </section>
         <div class="legend" aria-label="差分色の凡例">
           <span class="legend-item"><span class="legend-color added"></span>追加</span>
           <span class="legend-item"><span class="legend-color removed"></span>削除</span>
@@ -338,39 +390,61 @@
         <h2 id="changed-pages-title">変更ページ一覧</h2>
         <div class="changed-page-links">
           <a class="changed-page-link" href="#page-1" data-page-jump>P1</a>
-          <a class="changed-page-link" href="#page-2" data-page-jump>P2</a>
           <a class="changed-page-link" href="#page-3" data-page-jump>P3</a>
           <a class="changed-page-link" href="#page-4" data-page-jump>P4</a>
           <a class="changed-page-link" href="#page-5" data-page-jump>P5</a>
+          <a class="changed-page-link" href="#page-6" data-page-jump>P6</a>
+          <a class="changed-page-link" href="#page-7" data-page-jump>P7</a>
+          <a class="changed-page-link" href="#page-8" data-page-jump>P8</a>
         </div>
       </section>
 
       <section class="panel change-table-section" aria-labelledby="change-table-title">
         <h2 id="change-table-title">KP向け変更一覧</h2>
-        <p class="section-description">初期表示はページ番号順です。列見出しから絞り込み・検索・並び替えができます。</p>
+        <p class="section-description">初期表示は優先度の高い順です。同じ優先度ではページ番号順に並びます。列見出しから絞り込み・検索・並び替えができます。</p>
         <div class="update-stats" aria-label="今回の更新概要">
-          <div class="stat"><span>人物関連</span><strong>1</strong></div>
-          <div class="stat"><span>アイテム関連</span><strong>1</strong></div>
-          <div class="stat"><span>ルール変更</span><strong>1</strong></div>
-          <div class="stat"><span>描写変更</span><strong>1</strong></div>
+          <div class="stat"><span>人物関連</span><strong>0</strong></div>
+          <div class="stat"><span>アイテム関連</span><strong>0</strong></div>
+          <div class="stat"><span>ルール変更</span><strong>3</strong></div>
+          <div class="stat"><span>描写変更</span><strong>5</strong></div>
         </div>
         <div class="active-conditions" id="active-conditions" aria-live="polite">
           <span class="condition-label">現在の表示:</span>
           <span id="condition-chips"></span>
-          <span class="result-count" id="table-result-count">5ページ</span>
+          <span class="result-count" id="table-result-count">7ページ</span>
           <button class="clear-button" id="clear-table-filters" type="button">条件をクリア</button>
         </div>
 
         <div class="table-scroll" role="region" aria-label="KP向け変更一覧テーブル" tabindex="0">
           <table class="change-table" id="kp-change-table">
             <colgroup>
-              <col class="type-priority"><col class="page"><col class="before"><col class="after"><col class="focus"><col class="action">
+              <col class="priority"><col class="type"><col class="page"><col class="title"><col class="before"><col class="after"><col class="focus"><col class="action">
             </colgroup>
             <thead>
               <tr>
                 <th scope="col">
                   <details class="column-menu">
-                    <summary>変更種別・優先度 ▾</summary>
+                    <summary>優先度 ▾</summary>
+                    <div class="column-menu-panel">
+                      <label for="priority-filter">優先度</label>
+                      <select id="priority-filter">
+                        <option value="all">全て</option>
+                        <option value="CRITICAL">要確認</option>
+                        <option value="HIGH">確認推奨</option>
+                        <option value="MEDIUM">変更あり</option>
+                        <option value="LOW">軽微変更</option>
+                      </select>
+                      <span class="condition-label">並び替え</span>
+                      <div class="sort-buttons">
+                        <button class="sort-button active" type="button" data-sort-mode="priority-high">高い順</button>
+                        <button class="sort-button" type="button" data-sort-mode="priority-low">低い順</button>
+                      </div>
+                    </div>
+                  </details>
+                </th>
+                <th scope="col">
+                  <details class="column-menu">
+                    <summary>変更種別 ▾</summary>
                     <div class="column-menu-panel">
                       <label for="type-filter">変更種別</label>
                       <select id="type-filter">
@@ -385,19 +459,6 @@
                         <option value="SAN">SAN</option>
                         <option value="その他">その他</option>
                       </select>
-                      <label for="priority-filter">絞り込み</label>
-                      <select id="priority-filter">
-                        <option value="all">全て</option>
-                        <option value="CRITICAL">要確認</option>
-                        <option value="HIGH">確認推奨</option>
-                        <option value="MEDIUM">変更あり</option>
-                        <option value="LOW">軽微変更</option>
-                      </select>
-                      <span class="condition-label">並び替え</span>
-                      <div class="sort-buttons">
-                        <button class="sort-button" type="button" data-sort-mode="priority-high">高い順</button>
-                        <button class="sort-button" type="button" data-sort-mode="priority-low">低い順</button>
-                      </div>
                     </div>
                   </details>
                 </th>
@@ -407,7 +468,7 @@
                     <div class="column-menu-panel">
                       <span class="condition-label">並び替え</span>
                       <div class="sort-buttons">
-                        <button class="sort-button active" type="button" data-sort-mode="page-asc">昇順</button>
+                        <button class="sort-button" type="button" data-sort-mode="page-asc">昇順</button>
                         <button class="sort-button" type="button" data-sort-mode="page-desc">降順</button>
                       </div>
                       <label>ページ範囲</label>
@@ -419,6 +480,7 @@
                     </div>
                   </details>
                 </th>
+                <th scope="col">変更内容</th>
                 <th scope="col">
                   <details class="column-menu">
                     <summary>変更前 ▾</summary>
@@ -442,18 +504,21 @@
               </tr>
             </thead>
             <tbody
+              id="kp-change-page-1"
               class="change-page-group"
               data-page="1"
-              data-priority="MEDIUM"
-              data-priority-rank="2"
-              data-types="人物"
-              data-before-search="npc名: 古川"
-              data-after-search="npc名: 神崎"
+              data-priority="LOW"
+              data-priority-rank="3"
+              data-types="描写"
+              data-before-search="修正前サンプル"
+              data-after-search="修正後サンプル"
             >
               <tr class="change-summary-row">
                 <td>
-                  <div class="type-list"><span class="type-badge">人物</span></div>
-                  <p><span class="priority-badge medium">変更あり</span></p>
+                  <span class="priority-badge low">軽微変更</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">描写</span></div>
                 </td>
                 <td>
                   <button class="page-toggle" type="button" data-expand-page="1" aria-expanded="false" aria-controls="kp-details-1">
@@ -462,15 +527,19 @@
                 </td>
                 <td>
                   <div class="preview-list">
-<span class="preview-text">NPC名: 古川</span>                  </div>
+<span class="change-title">誤字・表記修正</span>                  </div>
                 </td>
                 <td>
                   <div class="preview-list">
-<span class="preview-text">NPC名: 神崎</span>                  </div>
+<span class="preview-text">修正前サンプル</span>                  </div>
                 </td>
                 <td>
                   <div class="preview-list">
-<span class="preview-text">古川 → 神崎</span>                  </div>
+<span class="preview-text">修正後サンプル</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">前 → 後</span>                  </div>
                 </td>
                 <td>
                   <div class="row-actions">
@@ -480,392 +549,7 @@
                 </td>
               </tr>
               <tr class="detail-row" id="kp-details-1" hidden>
-                <td colspan="6">
-                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
-                  <template class="page-detail-template">
-                    <div class="page-full-details">
-                      <article class="change-detail">
-                        <div class="change-detail-header">
-                          <span class="type-badge">人物</span>
-                          <span class="priority-badge medium">変更あり</span>
-                        </div>
-                        <h3>Page 1 — NPC名変更: NPC名: 古川 → NPC名: 神崎</h3>
-                        <div class="full-text-grid">
-                          <section>
-                            <strong>変更前（全文）</strong>
-                            <pre class="full-change-text highlight-text">NPC名: <mark class="char-changed">古川</mark></pre>
-                          </section>
-                          <section>
-                            <strong>変更後（全文）</strong>
-                            <pre class="full-change-text highlight-text">NPC名: <mark class="char-changed">神崎</mark></pre>
-                          </section>
-                        </div>
-                        <section>
-                          <h3>変更箇所</h3>
-                          <div class="change-focus-list">
-                            <div class="change-focus">
-                              <span class="focus-before char-changed">古川</span>
-                              <span class="focus-arrow" aria-hidden="true">↓</span>
-                              <span class="focus-after char-changed">神崎</span>
-                            </div>
-                          </div>
-                        </section>
-                        <details class="technical-details">
-                          <summary>詳細解析情報を表示</summary>
-                          <div class="technical-details-content">
-                            <div class="change-detail-header">
-                              <span class="raw-badge">category: NPC</span>
-                              <span class="raw-badge">severity: MEDIUM</span>
-                              <span class="raw-badge">change_type: NPC_NAME_CHANGED</span>
-                            </div>
-                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「npc」に一致したためNPC。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
-                          </div>
-                        </details>
-                      </article>
-                      <details class="technical-details">
-                        <summary>技術者向け詳細（unified diff）を表示</summary>
-                        <div class="technical-details-content"><pre>--- before / Page 1
-+++ after / Page 1
-@@ -1,2 +1,2 @@
--NPC名: 古川
-+NPC名: 神崎
- 案内役である。</pre></div>
-                      </details>
-                      <p><a class="row-action" href="#page-1" data-page-jump>Page 1 の通常差分へ移動</a></p>
-                    </div>
-                  </template>
-                </td>
-              </tr>
-            </tbody>
-            <tbody
-              class="change-page-group"
-              data-page="2"
-              data-priority="MEDIUM"
-              data-priority-rank="2"
-              data-types="アイテム"
-              data-before-search=""
-              data-after-search="アイテム: 銀色の鍵を追加。"
-            >
-              <tr class="change-summary-row">
-                <td>
-                  <div class="type-list"><span class="type-badge">アイテム</span></div>
-                  <p><span class="priority-badge medium">変更あり</span></p>
-                </td>
-                <td>
-                  <button class="page-toggle" type="button" data-expand-page="2" aria-expanded="false" aria-controls="kp-details-2">
-                    <span class="expand-icon" aria-hidden="true">▶</span>P2
-                  </button>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">（なし）</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">アイテム: 銀色の鍵を追加。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">（なし） → アイテム: 銀色の鍵を追加。</span>                  </div>
-                </td>
-                <td>
-                  <div class="row-actions">
-                    <button class="row-action" type="button" data-expand-page="2">全文表示</button>
-                    <a class="row-action" href="#page-2" data-page-jump>詳細を見る</a>
-                  </div>
-                </td>
-              </tr>
-              <tr class="detail-row" id="kp-details-2" hidden>
-                <td colspan="6">
-                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
-                  <template class="page-detail-template">
-                    <div class="page-full-details">
-                      <article class="change-detail">
-                        <div class="change-detail-header">
-                          <span class="type-badge">アイテム</span>
-                          <span class="priority-badge medium">変更あり</span>
-                        </div>
-                        <h3>Page 2 — アイテム追加: アイテム: 銀色の鍵を追加。</h3>
-                        <div class="full-text-grid">
-                          <section>
-                            <strong>変更前（全文）</strong>
-                            <pre class="full-change-text highlight-text">（なし）</pre>
-                          </section>
-                          <section>
-                            <strong>変更後（全文）</strong>
-                            <pre class="full-change-text highlight-text"><mark class="char-added">アイテム: 銀色の鍵を追加。</mark></pre>
-                          </section>
-                        </div>
-                        <section>
-                          <h3>変更箇所</h3>
-                          <div class="change-focus-list">
-                            <div class="change-focus">
-                              <span class="focus-before">（なし）</span>
-                              <span class="focus-arrow" aria-hidden="true">↓</span>
-                              <span class="focus-after char-added">アイテム: 銀色の鍵を追加。</span>
-                            </div>
-                          </div>
-                        </section>
-                        <details class="technical-details">
-                          <summary>詳細解析情報を表示</summary>
-                          <div class="technical-details-content">
-                            <div class="change-detail-header">
-                              <span class="raw-badge">category: ITEM</span>
-                              <span class="raw-badge">severity: MEDIUM</span>
-                              <span class="raw-badge">change_type: ITEM_ADDED</span>
-                            </div>
-                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「アイテム」に一致したためITEM。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
-                          </div>
-                        </details>
-                      </article>
-                      <details class="technical-details">
-                        <summary>技術者向け詳細（unified diff）を表示</summary>
-                        <div class="technical-details-content"><pre>--- before / Page 2
-+++ after / Page 2
-@@ -0,0 +1 @@
-+アイテム: 銀色の鍵を追加。</pre></div>
-                      </details>
-                      <p><a class="row-action" href="#page-2" data-page-jump>Page 2 の通常差分へ移動</a></p>
-                    </div>
-                  </template>
-                </td>
-              </tr>
-            </tbody>
-            <tbody
-              class="change-page-group"
-              data-page="3"
-              data-priority="CRITICAL"
-              data-priority-rank="0"
-              data-types="ルール"
-              data-before-search="分岐条件: 鍵を持っていればaルート。"
-              data-after-search="分岐条件: 鍵と手紙を持っていればbルート。"
-            >
-              <tr class="change-summary-row">
-                <td>
-                  <div class="type-list"><span class="type-badge">ルール</span></div>
-                  <p><span class="priority-badge critical">要確認</span></p>
-                </td>
-                <td>
-                  <button class="page-toggle" type="button" data-expand-page="3" aria-expanded="false" aria-controls="kp-details-3">
-                    <span class="expand-icon" aria-hidden="true">▶</span>P3
-                  </button>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">分岐条件: 鍵を持っていればAルート。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">分岐条件: 鍵と手紙を持っていればBルート。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">（なし） → と手紙 ほか1件</span>                  </div>
-                </td>
-                <td>
-                  <div class="row-actions">
-                    <button class="row-action" type="button" data-expand-page="3">全文表示</button>
-                    <a class="row-action" href="#page-3" data-page-jump>詳細を見る</a>
-                  </div>
-                </td>
-              </tr>
-              <tr class="detail-row" id="kp-details-3" hidden>
-                <td colspan="6">
-                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
-                  <template class="page-detail-template">
-                    <div class="page-full-details">
-                      <article class="change-detail">
-                        <div class="change-detail-header">
-                          <span class="type-badge">ルール</span>
-                          <span class="priority-badge critical">要確認</span>
-                        </div>
-                        <h3>Page 3 — 分岐条件変更</h3>
-                        <div class="full-text-grid">
-                          <section>
-                            <strong>変更前（全文）</strong>
-                            <pre class="full-change-text highlight-text">分岐条件: 鍵を持っていれば<mark class="char-changed">A</mark>ルート。</pre>
-                          </section>
-                          <section>
-                            <strong>変更後（全文）</strong>
-                            <pre class="full-change-text highlight-text">分岐条件: 鍵<mark class="char-added">と手紙</mark>を持っていれば<mark class="char-changed">B</mark>ルート。</pre>
-                          </section>
-                        </div>
-                        <section>
-                          <h3>変更箇所</h3>
-                          <div class="change-focus-list">
-                            <div class="change-focus">
-                              <span class="focus-before">（なし）</span>
-                              <span class="focus-arrow" aria-hidden="true">↓</span>
-                              <span class="focus-after char-added">と手紙</span>
-                            </div>
-                            <div class="change-focus">
-                              <span class="focus-before char-changed">A</span>
-                              <span class="focus-arrow" aria-hidden="true">↓</span>
-                              <span class="focus-after char-changed">B</span>
-                            </div>
-                          </div>
-                        </section>
-                        <details class="technical-details">
-                          <summary>詳細解析情報を表示</summary>
-                          <div class="technical-details-content">
-                            <div class="change-detail-header">
-                              <span class="raw-badge">category: SCENARIO</span>
-                              <span class="raw-badge">severity: CRITICAL</span>
-                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
-                            </div>
-                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
-                          </div>
-                        </details>
-                      </article>
-                      <details class="technical-details">
-                        <summary>技術者向け詳細（unified diff）を表示</summary>
-                        <div class="technical-details-content"><pre>--- before / Page 3
-+++ after / Page 3
-@@ -1 +1 @@
--分岐条件: 鍵を持っていればAルート。
-+分岐条件: 鍵と手紙を持っていればBルート。</pre></div>
-                      </details>
-                      <p><a class="row-action" href="#page-3" data-page-jump>Page 3 の通常差分へ移動</a></p>
-                    </div>
-                  </template>
-                </td>
-              </tr>
-            </tbody>
-            <tbody
-              class="change-page-group"
-              data-page="4"
-              data-priority="LOW"
-              data-priority-rank="3"
-              data-types="場所"
-              data-before-search="探索者は廊下を進すす。"
-              data-after-search="探索者は廊下を進む。"
-            >
-              <tr class="change-summary-row">
-                <td>
-                  <div class="type-list"><span class="type-badge">場所</span></div>
-                  <p><span class="priority-badge low">軽微変更</span></p>
-                </td>
-                <td>
-                  <button class="page-toggle" type="button" data-expand-page="4" aria-expanded="false" aria-controls="kp-details-4">
-                    <span class="expand-icon" aria-hidden="true">▶</span>P4
-                  </button>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">探索者は廊下を進すす。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">探索者は廊下を進む。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">すす → む</span>                  </div>
-                </td>
-                <td>
-                  <div class="row-actions">
-                    <button class="row-action" type="button" data-expand-page="4">全文表示</button>
-                    <a class="row-action" href="#page-4" data-page-jump>詳細を見る</a>
-                  </div>
-                </td>
-              </tr>
-              <tr class="detail-row" id="kp-details-4" hidden>
-                <td colspan="6">
-                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
-                  <template class="page-detail-template">
-                    <div class="page-full-details">
-                      <article class="change-detail">
-                        <div class="change-detail-header">
-                          <span class="type-badge">場所</span>
-                          <span class="priority-badge low">軽微変更</span>
-                        </div>
-                        <h3>Page 4 — 誤字・表記修正</h3>
-                        <div class="full-text-grid">
-                          <section>
-                            <strong>変更前（全文）</strong>
-                            <pre class="full-change-text highlight-text">探索者は廊下を進<mark class="char-changed">すす</mark>。</pre>
-                          </section>
-                          <section>
-                            <strong>変更後（全文）</strong>
-                            <pre class="full-change-text highlight-text">探索者は廊下を進<mark class="char-changed">む</mark>。</pre>
-                          </section>
-                        </div>
-                        <section>
-                          <h3>変更箇所</h3>
-                          <div class="change-focus-list">
-                            <div class="change-focus">
-                              <span class="focus-before char-changed">すす</span>
-                              <span class="focus-arrow" aria-hidden="true">↓</span>
-                              <span class="focus-after char-changed">む</span>
-                            </div>
-                          </div>
-                        </section>
-                        <details class="technical-details">
-                          <summary>詳細解析情報を表示</summary>
-                          <div class="technical-details-content">
-                            <div class="change-detail-header">
-                              <span class="raw-badge">category: LOCATION</span>
-                              <span class="raw-badge">severity: LOW</span>
-                              <span class="raw-badge">change_type: TYPO_FIXED</span>
-                            </div>
-                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「廊下」が一致し、スコア3で他候補を上回ったためLOCATION。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
-                          </div>
-                        </details>
-                      </article>
-                      <details class="technical-details">
-                        <summary>技術者向け詳細（unified diff）を表示</summary>
-                        <div class="technical-details-content"><pre>--- before / Page 4
-+++ after / Page 4
-@@ -1 +1 @@
--探索者は廊下を進すす。
-+探索者は廊下を進む。</pre></div>
-                      </details>
-                      <p><a class="row-action" href="#page-4" data-page-jump>Page 4 の通常差分へ移動</a></p>
-                    </div>
-                  </template>
-                </td>
-              </tr>
-            </tbody>
-            <tbody
-              class="change-page-group"
-              data-page="5"
-              data-priority="LOW"
-              data-priority-rank="3"
-              data-types="描写"
-              data-before-search="月明かりが静かに差していた。"
-              data-after-search="薄明かりが静かに差していた。"
-            >
-              <tr class="change-summary-row">
-                <td>
-                  <div class="type-list"><span class="type-badge">描写</span></div>
-                  <p><span class="priority-badge low">軽微変更</span></p>
-                </td>
-                <td>
-                  <button class="page-toggle" type="button" data-expand-page="5" aria-expanded="false" aria-controls="kp-details-5">
-                    <span class="expand-icon" aria-hidden="true">▶</span>P5
-                  </button>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">月明かりが静かに差していた。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">薄明かりが静かに差していた。</span>                  </div>
-                </td>
-                <td>
-                  <div class="preview-list">
-<span class="preview-text">月 → 薄</span>                  </div>
-                </td>
-                <td>
-                  <div class="row-actions">
-                    <button class="row-action" type="button" data-expand-page="5">全文表示</button>
-                    <a class="row-action" href="#page-5" data-page-jump>詳細を見る</a>
-                  </div>
-                </td>
-              </tr>
-              <tr class="detail-row" id="kp-details-5" hidden>
-                <td colspan="6">
+                <td colspan="8">
                   <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
                   <template class="page-detail-template">
                     <div class="page-full-details">
@@ -874,24 +558,24 @@
                           <span class="type-badge">描写</span>
                           <span class="priority-badge low">軽微変更</span>
                         </div>
-                        <h3>Page 5 — 誤字・表記修正</h3>
+                        <h3>Page 1 — 誤字・表記修正</h3>
                         <div class="full-text-grid">
                           <section>
                             <strong>変更前（全文）</strong>
-                            <pre class="full-change-text highlight-text"><mark class="char-changed">月</mark>明かりが静かに差していた。</pre>
+                            <pre class="full-change-text highlight-text">修正<mark class="char-changed">前</mark>サンプル</pre>
                           </section>
                           <section>
                             <strong>変更後（全文）</strong>
-                            <pre class="full-change-text highlight-text"><mark class="char-changed">薄</mark>明かりが静かに差していた。</pre>
+                            <pre class="full-change-text highlight-text">修正<mark class="char-changed">後</mark>サンプル</pre>
                           </section>
                         </div>
                         <section>
                           <h3>変更箇所</h3>
                           <div class="change-focus-list">
                             <div class="change-focus">
-                              <span class="focus-before char-changed">月</span>
+                              <span class="focus-before char-changed">前</span>
                               <span class="focus-arrow" aria-hidden="true">↓</span>
-                              <span class="focus-after char-changed">薄</span>
+                              <span class="focus-after char-changed">後</span>
                             </div>
                           </div>
                         </section>
@@ -909,11 +593,587 @@
                       </article>
                       <details class="technical-details">
                         <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 1
++++ after / Page 1
+@@ -1,7 +1,7 @@
+ TRPG Scenario Diff Sample - 霧港の残響
+ Page 1
+ 霧港の残響
+-修正前サンプル
++修正後サンプル
+ 第1章 消えた調査船
+ 目星 50 / 図書館 40
+ SANチェック: なし</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-1" data-page-jump>Page 1 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              id="kp-change-page-3"
+              class="change-page-group"
+              data-page="3"
+              data-priority="CRITICAL"
+              data-priority-rank="0"
+              data-types="SAN|その他"
+              data-before-search="sanチェック: 0/1d3 主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が繰り返し記録さ れている。関係する人物は灯台守の水城蓮であり、最初からすべてを話すわけではない。別の証拠を提示すると 追加情報を開示し、kpは探索者が背景を推測する時間を取る。"
+              data-after-search="sanチェック: 1/1d4 主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が記録され、末尾 には水城玲奈の兄から届いた警告も残されている。関係する人物は灯台守の水城玲奈であり、最初からすべてを 話すわけではない。別の証拠を提示すると追加情報を開示し、kpは探索者が背景を推測する時間を取る。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <span class="priority-badge critical">要確認</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">SAN</span><span class="type-badge">その他</span></div>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="3" aria-expanded="false" aria-controls="kp-details-3">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P3
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="change-title">分岐条件変更</span><span class="change-title">未分類の文章変更</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">SANチェック: 0/1D3</span><span class="preview-text">主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が繰り返し記録さ れている。関係する人物は灯台守の水城蓮であ……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">SANチェック: 1/1D4</span><span class="preview-text">主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が記録され、末尾 には水城玲奈の兄から届いた警告も残されてい……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">0 → 1 ほか1件</span><span class="preview-text">繰り返し → （なし） ほか5件</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="3">全文表示</button>
+                    <a class="row-action" href="#page-3" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-3" hidden>
+                <td colspan="8">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">SAN</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 3 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">SANチェック: <mark class="char-changed">0</mark>/1D<mark class="char-changed">3</mark></pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">SANチェック: <mark class="char-changed">1</mark>/1D<mark class="char-changed">4</mark></pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">0</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">1</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">3</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">4</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">その他</span>
+                          <span class="priority-badge high">確認推奨</span>
+                        </div>
+                        <h3>Page 3 — 未分類の文章変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が<mark class="char-removed">繰り返し</mark>記録さ
+れている。関係する人物は灯台守の水城<mark class="char-changed">蓮</mark>であり、最初からすべてを話すわけではない。別の証拠を提示すると<mark class="char-removed">
+</mark>追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が記録さ<mark class="char-added">れ、末尾</mark>
+<mark class="char-added">には水城玲奈の兄から届いた警告も残さ</mark>れている。関係する人物は灯台守の水城<mark class="char-changed">玲奈</mark>であり、最初からすべてを<mark class="char-added">
+</mark>話すわけではない。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">繰り返し</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">れ、末尾</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">には水城玲奈の兄から届いた警告も残さ</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">蓮</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">玲奈</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">
+</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: HIGH</span>
+                              <span class="raw-badge">change_type: UNCLASSIFIED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「NPC」が競合し、確信度が不足したためOTHER。 重要度判定: 手掛かり情報の変更を検出したためHIGH。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 3
++++ after / Page 3
+@@ -2,7 +2,7 @@
+ Page 3
+ 第3章 灯台守の証言
+ 聞き耳 60 / オカルト 30
+-SANチェック: 0/1D3
++SANチェック: 1/1D4
+ 分岐条件: 録音を解析すると無人島への安全航路が判明する
+ 重要アイテム: 灯台守の録音テープ
+ 舞台は崖上に立つ旧式灯台の居住区と、錆びた螺旋階段の先にある灯火室。壁には海鳥の爪痕に似た細い傷が無
+@@ -12,9 +12,9 @@
+ 声ではない音を流したと証言することである。探索者の目標は、灯火室と居住区を調べ、証言が恐怖による錯覚
+ ではなく複数の物証に支えられていると確認すること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、
+ 失敗は時間経過か次の場面での不利として処理する。
+-主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が繰り返し記録さ
+-れている。関係する人物は灯台守の水城蓮であり、最初からすべてを話すわけではない。別の証拠を提示すると
+-追加情報を開示し、KPは探索者が背景を推測する時間を取る。
++主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が記録され、末尾
++には水城玲奈の兄から届いた警告も残されている。関係する人物は灯台守の水城玲奈であり、最初からすべてを
++話すわけではない。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、録音を最後まで聞いた探索者は、海中で巨大なものが呼吸する低音を理解してしまい精神的
+ な衝撃を受ける。場面の終了後は、航路図と録音を重ねることで無人島へ安全に接近できる潮流が判明し、漁船
+ を借りる交渉が可能になる。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-3" data-page-jump>Page 3 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              id="kp-change-page-4"
+              class="change-page-group"
+              data-page="4"
+              data-priority="HIGH"
+              data-priority-rank="1"
+              data-types="描写|その他"
+              data-before-search="操縦(船舶)50 / ナビゲート 40 主要な手掛かりは、救命艇の座席下には船員の日誌が挟まれ、黒い箱を開けた直後から船内で同じ夢を見る者が 増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではない。別の証拠 を提示すると追加情報を開示し、kpは探索者が背景を推測する時間を取る。"
+              data-after-search="操縦(船舶)50 / ナビゲート 50 主要な手掛かりは、救命艇の座席下ではなく船首側の収納箱に船員の日誌があり、黒い箱を開けた直後から同じ 夢を見る者が増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではな い。別の証拠を提示すると追加情報を開示し、kpは探索者が背景を推測する時間を取る。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <span class="priority-badge high">確認推奨</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">描写</span><span class="type-badge">その他</span></div>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="4" aria-expanded="false" aria-controls="kp-details-4">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P4
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="change-title">誤字・表記修正</span><span class="change-title">未分類の文章変更</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">操縦（船舶）50 / ナビゲート 40</span><span class="preview-text">主要な手掛かりは、救命艇の座席下には船員の日誌が挟まれ、黒い箱を開けた直後から船内で同じ夢を見る者が 増えたと記されている。関係する人物は漁師の……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">操縦（船舶）50 / ナビゲート 50</span><span class="preview-text">主要な手掛かりは、救命艇の座席下ではなく船首側の収納箱に船員の日誌があり、黒い箱を開けた直後から同じ 夢を見る者が増えたと記されている。関係する……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">4 → 5</span><span class="preview-text">（なし） → ではなく船首側の収納箱 ほか7件</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="4">全文表示</button>
+                    <a class="row-action" href="#page-4" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-4" hidden>
+                <td colspan="8">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">描写</span>
+                          <span class="priority-badge low">軽微変更</span>
+                        </div>
+                        <h3>Page 4 — 誤字・表記修正</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">操縦（船舶）50 / ナビゲート <mark class="char-changed">4</mark>0</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">操縦（船舶）50 / ナビゲート <mark class="char-changed">5</mark>0</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">4</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">5</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: LOW</span>
+                              <span class="raw-badge">change_type: TYPO_FIXED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 既知カテゴリを示す明確なキーワードがなく、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">その他</span>
+                          <span class="priority-badge high">確認推奨</span>
+                        </div>
+                        <h3>Page 4 — 未分類の文章変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">主要な手掛かりは、救命艇の座席下に<mark class="char-removed">は</mark>船員の日誌が<mark class="char-changed">挟まれ</mark>、黒い箱を開けた直後から<mark class="char-removed">船内で</mark>同じ夢を見る者が<mark class="char-removed">
+</mark>増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではない。別の証拠<mark class="char-removed">
+</mark>を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">主要な手掛かりは、救命艇の座席下<mark class="char-added">ではなく船首側の収納箱</mark>に船員の日誌が<mark class="char-changed">あり</mark>、黒い箱を開けた直後から同じ<mark class="char-added">
+</mark>夢を見る者が増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではな<mark class="char-added">
+</mark>い。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">ではなく船首側の収納箱</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">は</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">挟まれ</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">あり</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">船内で</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">
+</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">
+</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: HIGH</span>
+                              <span class="raw-badge">change_type: UNCLASSIFIED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「NPC」が競合し、確信度が不足したためOTHER。 重要度判定: 手掛かり情報の変更を検出したためHIGH。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 4
++++ after / Page 4
+@@ -1,7 +1,7 @@
+ TRPG Scenario Diff Sample - 霧港の残響
+ Page 4
+ 第4章 眠り礁への渡航
+-操縦（船舶）50 / ナビゲート 40
++操縦（船舶）50 / ナビゲート 50
+ SANチェック: 0/1
+ 分岐条件: 船体耐久が残っていれば通常ルートで帰還できる
+ 重要アイテム: 船員の日誌
+@@ -12,9 +12,9 @@
+ の救命艇を発見することである。探索者の目標は、船を損傷させず無人島へ到着し、漂流物から乗員が自発的に
+ 上陸したのか連れ去られたのかを判断すること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、失敗は
+ 時間経過か次の場面での不利として処理する。
+-主要な手掛かりは、救命艇の座席下には船員の日誌が挟まれ、黒い箱を開けた直後から船内で同じ夢を見る者が
+-増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではない。別の証拠
+-を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
++主要な手掛かりは、救命艇の座席下ではなく船首側の収納箱に船員の日誌があり、黒い箱を開けた直後から同じ
++夢を見る者が増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではな
++い。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、操船判定に失敗するたび船体耐久が減少し、二度失敗すると帰路に使える時間が短くなる。
+ 場面の終了後は、日誌の最後のページに描かれた三角形の目印を探すと、島の海食洞へ続く上陸地点が見つかる。
+ 重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-4" data-page-jump>Page 4 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              id="kp-change-page-5"
+              class="change-page-group"
+              data-page="5"
+              data-priority="CRITICAL"
+              data-priority-rank="0"
+              data-types="ルール|描写"
+              data-before-search="重要アイテム: 碑文の写し が高まる。場面の終了後は、戸塚の証言と碑文を組み合わせることで、船長が箱を地下神殿へ運び儀式を止めよ うとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。"
+              data-after-search="重要アイテム: 碑文の写し / 銀色の封印鍵 が高まる。場面の終了後は、戸塚の証言、碑文、銀色の封印鍵を組み合わせることで、船長が箱を地下神殿へ運 び儀式を止めようとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <span class="priority-badge critical">要確認</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">ルール</span><span class="type-badge">描写</span></div>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="5" aria-expanded="false" aria-controls="kp-details-5">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P5
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="change-title">分岐条件変更</span><span class="change-title">誤字・表記修正</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">重要アイテム: 碑文の写し</span><span class="preview-text">が高まる。場面の終了後は、戸塚の証言と碑文を組み合わせることで、船長が箱を地下神殿へ運び儀式を止めよ うとしていると判明する。重要な選択の前には……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">重要アイテム: 碑文の写し / 銀色の封印鍵</span><span class="preview-text">が高まる。場面の終了後は、戸塚の証言、碑文、銀色の封印鍵を組み合わせることで、船長が箱を地下神殿へ運 び儀式を止めようとしていると判明する。重要……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">（なし） → / 銀色の封印鍵</span><span class="preview-text">と → 、 ほか3件</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="5">全文表示</button>
+                    <a class="row-action" href="#page-5" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-5" hidden>
+                <td colspan="8">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">ルール</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 5 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">重要アイテム: 碑文の写し</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">重要アイテム: 碑文の写し<mark class="char-added"> / 銀色の封印鍵</mark></pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added"> / 銀色の封印鍵</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">描写</span>
+                          <span class="priority-badge low">軽微変更</span>
+                        </div>
+                        <h3>Page 5 — 誤字・表記修正</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">が高まる。場面の終了後は、戸塚の証言<mark class="char-changed">と</mark>碑文を組み合わせることで、船長が箱を地下神殿へ運び儀式を止めよ<mark class="char-removed">
+</mark>うとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">が高まる。場面の終了後は、戸塚の証言<mark class="char-changed">、</mark>碑文<mark class="char-added">、銀色の封印鍵</mark>を組み合わせることで、船長が箱を地下神殿へ運<mark class="char-added">
+</mark>び儀式を止めようとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">と</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">、</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">、銀色の封印鍵</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">
+</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: LOW</span>
+                              <span class="raw-badge">change_type: TYPO_FIXED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「ITEM」が競合し、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
                         <div class="technical-details-content"><pre>--- before / Page 5
 +++ after / Page 5
-@@ -1 +1 @@
--月明かりが静かに差していた。
-+薄明かりが静かに差していた。</pre></div>
+@@ -4,7 +4,7 @@
+ 応急手当 50 / 考古学 30 / 目星 50
+ SANチェック: 1/1D4
+ 分岐条件: 戸塚を救助すると封印手順の一部を教えてもらえる
+-重要アイテム: 碑文の写し
++重要アイテム: 碑文の写し / 銀色の封印鍵
+ 舞台は無人島の断崖下に口を開ける海食洞と、潮位に合わせて現れる石造りの通路。天井から落ちる水滴は一定
+ の旋律を刻み、壁面の貝殻模様は見る角度によって人の横顔へ変わる。KPは最初に音、匂い、足元の感触を順に
+ 描写し、危険を断定せず日常にも見える余地を残す。同行者には探索者の判断を待ってから発言させる。
+@@ -16,5 +16,5 @@
+ ている。関係する人物は負傷した機関士・戸塚晃であり、最初からすべてを話すわけではない。別の証拠を提示
+ すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、強い光や大声を使うと洞窟内の徘徊者が接近し、退路となる細い石橋の上で遭遇する可能性
+-が高まる。場面の終了後は、戸塚の証言と碑文を組み合わせることで、船長が箱を地下神殿へ運び儀式を止めよ
+-うとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
++が高まる。場面の終了後は、戸塚の証言、碑文、銀色の封印鍵を組み合わせることで、船長が箱を地下神殿へ運
++び儀式を止めようとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre></div>
                       </details>
                       <p><a class="row-action" href="#page-5" data-page-jump>Page 5 の通常差分へ移動</a></p>
                     </div>
@@ -921,7 +1181,632 @@
                 </td>
               </tr>
             </tbody>
-            <tbody id="kp-table-empty" hidden><tr><td class="empty-table" colspan="6">現在の条件に一致する変更ページはありません。</td></tr></tbody>
+            <tbody
+              id="kp-change-page-6"
+              class="change-page-group"
+              data-page="6"
+              data-priority="CRITICAL"
+              data-priority-rank="0"
+              data-types="ルール"
+              data-before-search="分岐条件: 碑文と録音を所持していれば再封印ルートを選択できる 想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め、再封印を選ぶと儀式中に幻覚へ耐える判定が 必要になる。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によってクライマックスの敵と 脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。"
+              data-after-search="分岐条件: 碑文、録音、銀色の封印鍵を所持していれば再封印ルートを選択できる 想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始める。再封印を選ぶ場合、銀色の封印鍵があれば 最初の幻覚判定を自動成功にできる。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によっ てクライマックスの敵と脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示 する。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <span class="priority-badge critical">要確認</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">ルール</span></div>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="6" aria-expanded="false" aria-controls="kp-details-6">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P6
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="change-title">分岐条件変更</span><span class="change-title">シナリオ構成変更</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">分岐条件: 碑文と録音を所持していれば再封印ルートを選択できる</span><span class="preview-text">想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め、再封印を選ぶと儀式中に幻覚へ耐える判定が 必要になる。場面の終了後は、選択した手段、……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">分岐条件: 碑文、録音、銀色の封印鍵を所持していれば再封印ルートを選択できる</span><span class="preview-text">想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始める。再封印を選ぶ場合、銀色の封印鍵があれば 最初の幻覚判定を自動成功にできる。場面の終……</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">と → 、 ほか1件</span><span class="preview-text">、 → る。 ほか7件</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="6">全文表示</button>
+                    <a class="row-action" href="#page-6" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-6" hidden>
+                <td colspan="8">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">ルール</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 6 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">分岐条件: 碑文<mark class="char-changed">と</mark>録音を所持していれば再封印ルートを選択できる</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">分岐条件: 碑文<mark class="char-changed">、</mark>録音<mark class="char-added">、銀色の封印鍵</mark>を所持していれば再封印ルートを選択できる</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">と</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">、</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">、銀色の封印鍵</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">ルール</span>
+                          <span class="priority-badge medium">変更あり</span>
+                        </div>
+                        <h3>Page 6 — シナリオ構成変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め<mark class="char-changed">、</mark>再封印を選ぶ<mark class="char-changed">と儀式中に</mark>幻覚<mark class="char-removed">へ耐える</mark>判定<mark class="char-changed">が
+必要</mark>に<mark class="char-changed">な</mark>る。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によってクライマックスの敵と<mark class="char-removed">
+</mark>脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め<mark class="char-changed">る。</mark>再封印を選ぶ<mark class="char-changed">場合、銀色の封印鍵があれば
+最初の</mark>幻覚判定<mark class="char-changed">を自動成功</mark>に<mark class="char-changed">でき</mark>る。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によっ<mark class="char-added">
+</mark>てクライマックスの敵と脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示<mark class="char-added">
+</mark>する。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">、</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">る。</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">と儀式中に</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">場合、銀色の封印鍵があれば
+最初の</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">へ耐える</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">が
+必要</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">を自動成功</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">な</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">でき</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">
+</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: MEDIUM</span>
+                              <span class="raw-badge">change_type: SCENARIO_STRUCTURE_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「場面、クライマックス」が一致し、スコア6で他候補を上回ったためSCENARIO。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 6
++++ after / Page 6
+@@ -3,7 +3,7 @@
+ 第6章 地下神殿の選択
+ 心理学 50 / クトゥルフ神話 10
+ SANチェック: 1/1D6
+-分岐条件: 碑文と録音を所持していれば再封印ルートを選択できる
++分岐条件: 碑文、録音、銀色の封印鍵を所持していれば再封印ルートを選択できる
+ 重要アイテム: 黒い箱
+ 舞台は島の中心へ降りる螺旋坑道と、海水が薄く床を覆う地下神殿。柱の影は探索者の動きより半拍遅れて揺れ、
+ 遠くから聞こえる祈りは知っている人物の声へ次々と変化する。KPは最初に音、匂い、足元の感触を順に描写し、
+@@ -15,6 +15,7 @@
+ 主要な手掛かりは、床の星図には満潮までの残り時間と、箱を閉じるために四つの留め金を決まった順番で操作
+ する図が刻まれている。関係する人物は白鷺丸船長・久世隆文であり、最初からすべてを話すわけではない。別
+ の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+-想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め、再封印を選ぶと儀式中に幻覚へ耐える判定が
+-必要になる。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によってクライマックスの敵と
+-脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
++想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始める。再封印を選ぶ場合、銀色の封印鍵があれば
++最初の幻覚判定を自動成功にできる。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によっ
++てクライマックスの敵と脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示
++する。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-6" data-page-jump>Page 6 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              id="kp-change-page-7"
+              class="change-page-group"
+              data-page="7"
+              data-priority="CRITICAL"
+              data-priority-rank="0"
+              data-types="描写|ルール"
+              data-before-search="回避 50 / 封印操作 50 分岐条件: 三ラウンド以内に封印を完了すると全員で脱出できる だけ行動を遅らせられる。関係する人物は潮騒のもの(hp 18)であり、最初からすべてを話すわけではない。"
+              data-after-search="回避 60 / 封印操作 50 分岐条件: 四ラウンド以内に封印を完了すると全員で脱出できる だけ行動を遅らせられる。関係する人物は潮騒のもの(hp 24)であり、最初からすべてを話すわけではない。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <span class="priority-badge critical">要確認</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">描写</span><span class="type-badge">ルール</span></div>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="7" aria-expanded="false" aria-controls="kp-details-7">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P7
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="change-title">誤字・表記修正</span><span class="change-title">分岐条件変更</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">回避 50 / 封印操作 50</span><span class="preview-text">分岐条件: 三ラウンド以内に封印を完了すると全員で脱出できる</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">回避 60 / 封印操作 50</span><span class="preview-text">分岐条件: 四ラウンド以内に封印を完了すると全員で脱出できる</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">5 → 6</span><span class="preview-text">三 → 四</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="7">全文表示</button>
+                    <a class="row-action" href="#page-7" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-7" hidden>
+                <td colspan="8">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">描写</span>
+                          <span class="priority-badge low">軽微変更</span>
+                        </div>
+                        <h3>Page 7 — 誤字・表記修正</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">回避 <mark class="char-changed">5</mark>0 / 封印操作 50</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">回避 <mark class="char-changed">6</mark>0 / 封印操作 50</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">5</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">6</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: LOW</span>
+                              <span class="raw-badge">change_type: TYPO_FIXED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 既知カテゴリを示す明確なキーワードがなく、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">ルール</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 7 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">分岐条件: <mark class="char-changed">三</mark>ラウンド以内に封印を完了すると全員で脱出できる</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">分岐条件: <mark class="char-changed">四</mark>ラウンド以内に封印を完了すると全員で脱出できる</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">三</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">四</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">ルール</span>
+                          <span class="priority-badge high">確認推奨</span>
+                        </div>
+                        <h3>Page 7 — NPC関係性変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">だけ行動を遅らせられる。関係する人物は潮騒のもの（HP <mark class="char-changed">18</mark>）であり、最初からすべてを話すわけではない。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">だけ行動を遅らせられる。関係する人物は潮騒のもの（HP <mark class="char-changed">24</mark>）であり、最初からすべてを話すわけではない。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">18</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">24</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: NPC</span>
+                              <span class="raw-badge">severity: HIGH</span>
+                              <span class="raw-badge">change_type: NPC_RELATIONSHIP_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「人物」が一致し、スコア3で他候補を上回ったためNPC。 重要度判定: 手掛かり情報の変更を検出したためHIGH。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 7
++++ after / Page 7
+@@ -1,9 +1,9 @@
+ TRPG Scenario Diff Sample - 霧港の残響
+ Page 7
+ 第7章 潮騒のもの
+-回避 50 / 封印操作 50
++回避 60 / 封印操作 50
+ SANチェック: 1D3/1D10
+-分岐条件: 三ラウンド以内に封印を完了すると全員で脱出できる
++分岐条件: 四ラウンド以内に封印を完了すると全員で脱出できる
+ 重要アイテム: 起動済みの録音機
+ 舞台は崩れ始めた地下神殿の中央広間と、海へ直結する巨大な縦穴。水面から伸びる影は柱より太く、濡れた石
+ 床には探索者の人数より一つ多い足跡が出口へ向かって続いている。KPは最初に音、匂い、足元の感触を順に描
+@@ -13,7 +13,7 @@
+ て漁船まで戻ること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、失敗は時間経過か次の場面での不
+ 利として処理する。
+ 主要な手掛かりは、怪物は灯台の録音と同じ周期の音に反応して動きを止めるため、録音機を使えば一ラウンド
+-だけ行動を遅らせられる。関係する人物は潮騒のもの（HP 18）であり、最初からすべてを話すわけではない。
++だけ行動を遅らせられる。関係する人物は潮騒のもの（HP 24）であり、最初からすべてを話すわけではない。
+ 別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、戦闘だけで倒そうとすると増援が現れるため、怪物の注意をそらす役と封印を進める役を明
+ 確に分ける必要がある。場面の終了後は、封印の成否と船体耐久に応じて、静かな帰還、追跡を受ける帰還、島</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-7" data-page-jump>Page 7 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              id="kp-change-page-8"
+              class="change-page-group"
+              data-page="8"
+              data-priority="CRITICAL"
+              data-priority-rank="0"
+              data-types="SAN|技能|描写"
+              data-before-search="san回復: 1d4 報酬: 生還で信用 +5、全員救助で追加の技能成長判定一回 介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録し、継続探索者には次回導入へつな がる個別情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。"
+              data-after-search="san回復: 1d6 報酬: 生還で信用 +10、全員救助で追加の技能成長判定一回 介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録する。銀色の封印鍵を持ち帰った探 索者には次回導入へつながる夢の情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示 する。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <span class="priority-badge critical">要確認</span>
+                </td>
+                <td>
+                  <div class="type-list"><span class="type-badge">SAN</span><span class="type-badge">技能</span><span class="type-badge">描写</span></div>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="8" aria-expanded="false" aria-controls="kp-details-8">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P8
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="change-title">分岐条件変更</span><span class="change-title">誤字・表記修正</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">SAN回復: 1D4</span><span class="preview-text">報酬: 生還で信用 +5、全員救助で追加の技能成長判定一回</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">SAN回復: 1D6</span><span class="preview-text">報酬: 生還で信用 +10、全員救助で追加の技能成長判定一回</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">4 → 6</span><span class="preview-text">5 → 10</span><span class="more-changes">ほか1件（全文表示）</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="8">全文表示</button>
+                    <a class="row-action" href="#page-8" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-8" hidden>
+                <td colspan="8">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">SAN</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 8 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">SAN回復: 1D<mark class="char-changed">4</mark></pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">SAN回復: 1D<mark class="char-changed">6</mark></pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">4</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">6</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">技能</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 8 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">報酬: 生還で信用 +<mark class="char-changed">5</mark>、全員救助で追加の技能成長判定一回</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">報酬: 生還で信用 +<mark class="char-changed">10</mark>、全員救助で追加の技能成長判定一回</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">5</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">10</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">描写</span>
+                          <span class="priority-badge low">軽微変更</span>
+                        </div>
+                        <h3>Page 8 — 誤字・表記修正</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録<mark class="char-changed">し、継続</mark>探索者には次回導入へつな<mark class="char-removed">
+</mark>がる<mark class="char-changed">個別</mark>情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録<mark class="char-changed">する。銀色の封印鍵を持ち帰った</mark>探<mark class="char-added">
+</mark>索者には次回導入へつながる<mark class="char-changed">夢の</mark>情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示<mark class="char-added">
+</mark>する。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">し、継続</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">する。銀色の封印鍵を持ち帰った</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-removed">
+</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after">（なし）</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">個別</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">夢の</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">
+</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: LOW</span>
+                              <span class="raw-badge">change_type: TYPO_FIXED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「SCENARIO」が競合し、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 8
++++ after / Page 8
+@@ -2,9 +2,9 @@
+ Page 8
+ 第8章 夜明けの帰港
+ 信用 40 / 説得 50
+-SAN回復: 1D4
++SAN回復: 1D6
+ 分岐条件: 封印成功かつ生存者救助でグッドエンド
+-報酬: 生還で信用 +5、全員救助で追加の技能成長判定一回
++報酬: 生還で信用 +10、全員救助で追加の技能成長判定一回
+ 舞台は霧が薄れ始めた海上と、家族たちがランプを掲げて待つ汐見町の桟橋。東の空が白むにつれて霧笛は遠ざ
+ かるが、黒い箱を見た者の耳には波音に混じって低い囁きが残り続ける。KPは最初に音、匂い、足元の感触を順
+ に描写し、危険を断定せず日常にも見える余地を残す。同行者には探索者の判断を待ってから発言させる。
+@@ -16,5 +16,6 @@
+ 可能性が示される。関係する人物は港湾職員と白鷺丸乗員の家族たちであり、最初からすべてを話すわけではな
+ い。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、証拠をすべて隠した場合は町の噂が独り歩きし、公表した場合は外部組織が黒い箱の調査へ
+-介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録し、継続探索者には次回導入へつな
+-がる個別情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
++介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録する。銀色の封印鍵を持ち帰った探
++索者には次回導入へつながる夢の情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示
++する。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-8" data-page-jump>Page 8 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody id="kp-table-empty" hidden><tr><td class="empty-table" colspan="8">現在の条件に一致する変更ページはありません。</td></tr></tbody>
           </table>
         </div>
       </section>
@@ -932,10 +1817,10 @@
         <div class="analysis-columns">
           <section>
             <h3>カテゴリ集計</h3>
-<ul><li>NPC変更 1件</li><li>場所変更 1件</li><li>アイテム変更 1件</li><li>シナリオ構成変更 1件</li></ul>          </section>
+<ul><li>NPC変更 1件</li><li>シナリオ構成変更 7件</li></ul>          </section>
           <section>
             <h3>KP確認推奨</h3>
-<ul><li>Page 3: 分岐条件変更を確認してください</li></ul>          </section>
+<ul><li>Page 3: 分岐条件変更を確認してください</li><li>Page 3: 未分類の文章変更を確認してください</li><li>Page 4: 未分類の文章変更を確認してください</li><li>Page 5: 分岐条件変更を確認してください</li><li>Page 6: 分岐条件変更を確認してください</li></ul>          </section>
         </div>
       </section>
 
@@ -949,223 +1834,6 @@
           </summary>
             <article class="page-change-block">
               <div class="change-detail-header">
-                <span class="type-badge">人物</span>
-                <span class="priority-badge medium">変更あり</span>
-              </div>
-              <h3>NPC名変更: NPC名: 古川 → NPC名: 神崎</h3>
-              <div class="comparison-grid">
-                <section class="column">
-                  <h4>変更前</h4>
-                  <pre class="highlight-text">NPC名: <mark class="char-changed">古川</mark></pre>
-                </section>
-                <section class="column">
-                  <h4>変更後</h4>
-                  <pre class="highlight-text">NPC名: <mark class="char-changed">神崎</mark></pre>
-                </section>
-                <section class="column">
-                  <h4>変更箇所</h4>
-                  <div class="change-focus-list">
-                    <div class="change-focus">
-                      <span class="focus-before char-changed">古川</span>
-                      <span class="focus-arrow" aria-hidden="true">↓</span>
-                      <span class="focus-after char-changed">神崎</span>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <details class="technical-details">
-                <summary>詳細解析情報を表示</summary>
-                <div class="technical-details-content">
-                  <div class="change-detail-header">
-                    <span class="raw-badge">category: NPC</span>
-                    <span class="raw-badge">severity: MEDIUM</span>
-                    <span class="raw-badge">change_type: NPC_NAME_CHANGED</span>
-                  </div>
-                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「npc」に一致したためNPC。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
-                </div>
-              </details>
-            </article>
-            <details class="technical-details page-technical-diff">
-              <summary>技術者向け詳細（unified diff）を表示</summary>
-              <div class="technical-details-content"><pre>--- before / Page 1
-+++ after / Page 1
-@@ -1,2 +1,2 @@
--NPC名: 古川
-+NPC名: 神崎
- 案内役である。</pre></div>
-            </details>
-        </details>
-        <details class="page-section" id="page-2" data-changed="true" data-status="changed">
-          <summary class="page-heading">
-            <span>Page 2</span>
-            <span class="badge changed">変更あり</span>
-            <span class="chevron" aria-hidden="true">⌄</span>
-          </summary>
-            <article class="page-change-block">
-              <div class="change-detail-header">
-                <span class="type-badge">アイテム</span>
-                <span class="priority-badge medium">変更あり</span>
-              </div>
-              <h3>アイテム追加: アイテム: 銀色の鍵を追加。</h3>
-              <div class="comparison-grid">
-                <section class="column">
-                  <h4>変更前</h4>
-                  <pre class="highlight-text">（なし）</pre>
-                </section>
-                <section class="column">
-                  <h4>変更後</h4>
-                  <pre class="highlight-text"><mark class="char-added">アイテム: 銀色の鍵を追加。</mark></pre>
-                </section>
-                <section class="column">
-                  <h4>変更箇所</h4>
-                  <div class="change-focus-list">
-                    <div class="change-focus">
-                      <span class="focus-before">（なし）</span>
-                      <span class="focus-arrow" aria-hidden="true">↓</span>
-                      <span class="focus-after char-added">アイテム: 銀色の鍵を追加。</span>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <details class="technical-details">
-                <summary>詳細解析情報を表示</summary>
-                <div class="technical-details-content">
-                  <div class="change-detail-header">
-                    <span class="raw-badge">category: ITEM</span>
-                    <span class="raw-badge">severity: MEDIUM</span>
-                    <span class="raw-badge">change_type: ITEM_ADDED</span>
-                  </div>
-                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「アイテム」に一致したためITEM。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
-                </div>
-              </details>
-            </article>
-            <details class="technical-details page-technical-diff">
-              <summary>技術者向け詳細（unified diff）を表示</summary>
-              <div class="technical-details-content"><pre>--- before / Page 2
-+++ after / Page 2
-@@ -0,0 +1 @@
-+アイテム: 銀色の鍵を追加。</pre></div>
-            </details>
-        </details>
-        <details class="page-section" id="page-3" data-changed="true" data-status="changed">
-          <summary class="page-heading">
-            <span>Page 3</span>
-            <span class="badge changed">変更あり</span>
-            <span class="chevron" aria-hidden="true">⌄</span>
-          </summary>
-            <article class="page-change-block">
-              <div class="change-detail-header">
-                <span class="type-badge">ルール</span>
-                <span class="priority-badge critical">要確認</span>
-              </div>
-              <h3>分岐条件変更</h3>
-              <div class="comparison-grid">
-                <section class="column">
-                  <h4>変更前</h4>
-                  <pre class="highlight-text">分岐条件: 鍵を持っていれば<mark class="char-changed">A</mark>ルート。</pre>
-                </section>
-                <section class="column">
-                  <h4>変更後</h4>
-                  <pre class="highlight-text">分岐条件: 鍵<mark class="char-added">と手紙</mark>を持っていれば<mark class="char-changed">B</mark>ルート。</pre>
-                </section>
-                <section class="column">
-                  <h4>変更箇所</h4>
-                  <div class="change-focus-list">
-                    <div class="change-focus">
-                      <span class="focus-before">（なし）</span>
-                      <span class="focus-arrow" aria-hidden="true">↓</span>
-                      <span class="focus-after char-added">と手紙</span>
-                    </div>
-                    <div class="change-focus">
-                      <span class="focus-before char-changed">A</span>
-                      <span class="focus-arrow" aria-hidden="true">↓</span>
-                      <span class="focus-after char-changed">B</span>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <details class="technical-details">
-                <summary>詳細解析情報を表示</summary>
-                <div class="technical-details-content">
-                  <div class="change-detail-header">
-                    <span class="raw-badge">category: SCENARIO</span>
-                    <span class="raw-badge">severity: CRITICAL</span>
-                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
-                  </div>
-                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
-                </div>
-              </details>
-            </article>
-            <details class="technical-details page-technical-diff">
-              <summary>技術者向け詳細（unified diff）を表示</summary>
-              <div class="technical-details-content"><pre>--- before / Page 3
-+++ after / Page 3
-@@ -1 +1 @@
--分岐条件: 鍵を持っていればAルート。
-+分岐条件: 鍵と手紙を持っていればBルート。</pre></div>
-            </details>
-        </details>
-        <details class="page-section" id="page-4" data-changed="true" data-status="changed">
-          <summary class="page-heading">
-            <span>Page 4</span>
-            <span class="badge changed">変更あり</span>
-            <span class="chevron" aria-hidden="true">⌄</span>
-          </summary>
-            <article class="page-change-block">
-              <div class="change-detail-header">
-                <span class="type-badge">場所</span>
-                <span class="priority-badge low">軽微変更</span>
-              </div>
-              <h3>誤字・表記修正</h3>
-              <div class="comparison-grid">
-                <section class="column">
-                  <h4>変更前</h4>
-                  <pre class="highlight-text">探索者は廊下を進<mark class="char-changed">すす</mark>。</pre>
-                </section>
-                <section class="column">
-                  <h4>変更後</h4>
-                  <pre class="highlight-text">探索者は廊下を進<mark class="char-changed">む</mark>。</pre>
-                </section>
-                <section class="column">
-                  <h4>変更箇所</h4>
-                  <div class="change-focus-list">
-                    <div class="change-focus">
-                      <span class="focus-before char-changed">すす</span>
-                      <span class="focus-arrow" aria-hidden="true">↓</span>
-                      <span class="focus-after char-changed">む</span>
-                    </div>
-                  </div>
-                </section>
-              </div>
-              <details class="technical-details">
-                <summary>詳細解析情報を表示</summary>
-                <div class="technical-details-content">
-                  <div class="change-detail-header">
-                    <span class="raw-badge">category: LOCATION</span>
-                    <span class="raw-badge">severity: LOW</span>
-                    <span class="raw-badge">change_type: TYPO_FIXED</span>
-                  </div>
-                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「廊下」が一致し、スコア3で他候補を上回ったためLOCATION。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
-                </div>
-              </details>
-            </article>
-            <details class="technical-details page-technical-diff">
-              <summary>技術者向け詳細（unified diff）を表示</summary>
-              <div class="technical-details-content"><pre>--- before / Page 4
-+++ after / Page 4
-@@ -1 +1 @@
--探索者は廊下を進すす。
-+探索者は廊下を進む。</pre></div>
-            </details>
-        </details>
-        <details class="page-section" id="page-5" data-changed="true" data-status="changed">
-          <summary class="page-heading">
-            <span>Page 5</span>
-            <span class="badge changed">変更あり</span>
-            <span class="chevron" aria-hidden="true">⌄</span>
-          </summary>
-            <article class="page-change-block">
-              <div class="change-detail-header">
                 <span class="type-badge">描写</span>
                 <span class="priority-badge low">軽微変更</span>
               </div>
@@ -1173,19 +1841,19 @@
               <div class="comparison-grid">
                 <section class="column">
                   <h4>変更前</h4>
-                  <pre class="highlight-text"><mark class="char-changed">月</mark>明かりが静かに差していた。</pre>
+                  <pre class="highlight-text">修正<mark class="char-changed">前</mark>サンプル</pre>
                 </section>
                 <section class="column">
                   <h4>変更後</h4>
-                  <pre class="highlight-text"><mark class="char-changed">薄</mark>明かりが静かに差していた。</pre>
+                  <pre class="highlight-text">修正<mark class="char-changed">後</mark>サンプル</pre>
                 </section>
                 <section class="column">
                   <h4>変更箇所</h4>
                   <div class="change-focus-list">
                     <div class="change-focus">
-                      <span class="focus-before char-changed">月</span>
+                      <span class="focus-before char-changed">前</span>
                       <span class="focus-arrow" aria-hidden="true">↓</span>
-                      <span class="focus-after char-changed">薄</span>
+                      <span class="focus-after char-changed">後</span>
                     </div>
                   </div>
                 </section>
@@ -1204,11 +1872,970 @@
             </article>
             <details class="technical-details page-technical-diff">
               <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 1
++++ after / Page 1
+@@ -1,7 +1,7 @@
+ TRPG Scenario Diff Sample - 霧港の残響
+ Page 1
+ 霧港の残響
+-修正前サンプル
++修正後サンプル
+ 第1章 消えた調査船
+ 目星 50 / 図書館 40
+ SANチェック: なし</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-2" data-changed="false" data-status="unchanged">
+          <summary class="page-heading">
+            <span>Page 2</span>
+            <span class="badge unchanged">変更なし</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+          <div class="comparison-grid">
+            <article class="column"><h4>変更前</h4><pre>TRPG Scenario Diff Sample - 霧港の残響
+Page 2
+第2章 霧の港湾事務所
+図書館 50 / コンピューター 40 / 鍵開け 30
+SANチェック: 0/1
+分岐条件: 証拠を確保した場合、佐伯が同行を申し出る
+重要アイテム: 倉庫七番の搬出記録
+舞台は潮風で窓枠が白く曇った港湾事務所と、その裏手に並ぶ施錠済みの倉庫群。時計の秒針だけが大きく響き、
+職員は失踪事件の話題になると互いの顔色をうかがって口を閉ざす。KPは最初に音、匂い、足元の感触を順に描
+写し、危険を断定せず日常にも見える余地を残す。同行者には探索者の判断を待ってから発言させる。
+この場面の中心となる出来事は、探索者は出入港記録、無線記録、積荷申請書を照合し、公式記録から削除され
+た一時間を発見することである。探索者の目標は、記録改ざんを命じた人物と、倉庫七番から船へ運ばれた荷物
+の搬出時刻を確認すること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、失敗は時間経過か次の場面
+での不利として処理する。
+主要な手掛かりは、破棄箱に残るカーボン紙から、白鷺丸が通常航路を外れて北東の無人島へ向かったことが読
+み取れる。関係する人物は夜勤職員の佐伯真琴であり、最初からすべてを話すわけではない。別の証拠を提示す
+ると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+想定される危険は、警備員に無断侵入を見つかると証拠が回収されるため、説得、隠密、正規許可のいずれかで
+行動を整える必要がある。場面の終了後は、改ざんの証拠を押さえると佐伯が協力者になり、灯台地下へ続く保
+守通路の鍵を貸してくれる。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
+</pre></article>
+            <article class="column"><h4>変更後</h4><pre>TRPG Scenario Diff Sample - 霧港の残響
+Page 2
+第2章 霧の港湾事務所
+図書館 50 / コンピューター 40 / 鍵開け 30
+SANチェック: 0/1
+分岐条件: 証拠を確保した場合、佐伯が同行を申し出る
+重要アイテム: 倉庫七番の搬出記録
+舞台は潮風で窓枠が白く曇った港湾事務所と、その裏手に並ぶ施錠済みの倉庫群。時計の秒針だけが大きく響き、
+職員は失踪事件の話題になると互いの顔色をうかがって口を閉ざす。KPは最初に音、匂い、足元の感触を順に描
+写し、危険を断定せず日常にも見える余地を残す。同行者には探索者の判断を待ってから発言させる。
+この場面の中心となる出来事は、探索者は出入港記録、無線記録、積荷申請書を照合し、公式記録から削除され
+た一時間を発見することである。探索者の目標は、記録改ざんを命じた人物と、倉庫七番から船へ運ばれた荷物
+の搬出時刻を確認すること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、失敗は時間経過か次の場面
+での不利として処理する。
+主要な手掛かりは、破棄箱に残るカーボン紙から、白鷺丸が通常航路を外れて北東の無人島へ向かったことが読
+み取れる。関係する人物は夜勤職員の佐伯真琴であり、最初からすべてを話すわけではない。別の証拠を提示す
+ると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+想定される危険は、警備員に無断侵入を見つかると証拠が回収されるため、説得、隠密、正規許可のいずれかで
+行動を整える必要がある。場面の終了後は、改ざんの証拠を押さえると佐伯が協力者になり、灯台地下へ続く保
+守通路の鍵を貸してくれる。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
+</pre></article>
+            <article class="column"><h4>変更箇所</h4><pre class="empty">変更はありません。</pre></article>
+          </div>
+        </details>
+        <details class="page-section" id="page-3" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 3</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">SAN</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">SANチェック: <mark class="char-changed">0</mark>/1D<mark class="char-changed">3</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">SANチェック: <mark class="char-changed">1</mark>/1D<mark class="char-changed">4</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">0</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">1</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">3</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">4</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">その他</span>
+                <span class="priority-badge high">確認推奨</span>
+              </div>
+              <h3>未分類の文章変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が<mark class="char-removed">繰り返し</mark>記録さ
+れている。関係する人物は灯台守の水城<mark class="char-changed">蓮</mark>であり、最初からすべてを話すわけではない。別の証拠を提示すると<mark class="char-removed">
+</mark>追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が記録さ<mark class="char-added">れ、末尾</mark>
+<mark class="char-added">には水城玲奈の兄から届いた警告も残さ</mark>れている。関係する人物は灯台守の水城<mark class="char-changed">玲奈</mark>であり、最初からすべてを<mark class="char-added">
+</mark>話すわけではない。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">繰り返し</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">れ、末尾</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">には水城玲奈の兄から届いた警告も残さ</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">蓮</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">玲奈</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">
+</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: HIGH</span>
+                    <span class="raw-badge">change_type: UNCLASSIFIED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「NPC」が競合し、確信度が不足したためOTHER。 重要度判定: 手掛かり情報の変更を検出したためHIGH。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 3
++++ after / Page 3
+@@ -2,7 +2,7 @@
+ Page 3
+ 第3章 灯台守の証言
+ 聞き耳 60 / オカルト 30
+-SANチェック: 0/1D3
++SANチェック: 1/1D4
+ 分岐条件: 録音を解析すると無人島への安全航路が判明する
+ 重要アイテム: 灯台守の録音テープ
+ 舞台は崖上に立つ旧式灯台の居住区と、錆びた螺旋階段の先にある灯火室。壁には海鳥の爪痕に似た細い傷が無
+@@ -12,9 +12,9 @@
+ 声ではない音を流したと証言することである。探索者の目標は、灯火室と居住区を調べ、証言が恐怖による錯覚
+ ではなく複数の物証に支えられていると確認すること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、
+ 失敗は時間経過か次の場面での不利として処理する。
+-主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が繰り返し記録さ
+-れている。関係する人物は灯台守の水城蓮であり、最初からすべてを話すわけではない。別の証拠を提示すると
+-追加情報を開示し、KPは探索者が背景を推測する時間を取る。
++主要な手掛かりは、録音機には途切れた救難信号と、北東の無人島を示す古い呼称『眠り礁』が記録され、末尾
++には水城玲奈の兄から届いた警告も残されている。関係する人物は灯台守の水城玲奈であり、最初からすべてを
++話すわけではない。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、録音を最後まで聞いた探索者は、海中で巨大なものが呼吸する低音を理解してしまい精神的
+ な衝撃を受ける。場面の終了後は、航路図と録音を重ねることで無人島へ安全に接近できる潮流が判明し、漁船
+ を借りる交渉が可能になる。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-4" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 4</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">描写</span>
+                <span class="priority-badge low">軽微変更</span>
+              </div>
+              <h3>誤字・表記修正</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">操縦（船舶）50 / ナビゲート <mark class="char-changed">4</mark>0</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">操縦（船舶）50 / ナビゲート <mark class="char-changed">5</mark>0</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">4</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">5</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: LOW</span>
+                    <span class="raw-badge">change_type: TYPO_FIXED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 既知カテゴリを示す明確なキーワードがなく、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">その他</span>
+                <span class="priority-badge high">確認推奨</span>
+              </div>
+              <h3>未分類の文章変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">主要な手掛かりは、救命艇の座席下に<mark class="char-removed">は</mark>船員の日誌が<mark class="char-changed">挟まれ</mark>、黒い箱を開けた直後から<mark class="char-removed">船内で</mark>同じ夢を見る者が<mark class="char-removed">
+</mark>増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではない。別の証拠<mark class="char-removed">
+</mark>を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">主要な手掛かりは、救命艇の座席下<mark class="char-added">ではなく船首側の収納箱</mark>に船員の日誌が<mark class="char-changed">あり</mark>、黒い箱を開けた直後から同じ<mark class="char-added">
+</mark>夢を見る者が増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではな<mark class="char-added">
+</mark>い。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">ではなく船首側の収納箱</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">は</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">挟まれ</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">あり</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">船内で</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">
+</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">
+</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: HIGH</span>
+                    <span class="raw-badge">change_type: UNCLASSIFIED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「NPC」が競合し、確信度が不足したためOTHER。 重要度判定: 手掛かり情報の変更を検出したためHIGH。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 4
++++ after / Page 4
+@@ -1,7 +1,7 @@
+ TRPG Scenario Diff Sample - 霧港の残響
+ Page 4
+ 第4章 眠り礁への渡航
+-操縦（船舶）50 / ナビゲート 40
++操縦（船舶）50 / ナビゲート 50
+ SANチェック: 0/1
+ 分岐条件: 船体耐久が残っていれば通常ルートで帰還できる
+ 重要アイテム: 船員の日誌
+@@ -12,9 +12,9 @@
+ の救命艇を発見することである。探索者の目標は、船を損傷させず無人島へ到着し、漂流物から乗員が自発的に
+ 上陸したのか連れ去られたのかを判断すること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、失敗は
+ 時間経過か次の場面での不利として処理する。
+-主要な手掛かりは、救命艇の座席下には船員の日誌が挟まれ、黒い箱を開けた直後から船内で同じ夢を見る者が
+-増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではない。別の証拠
+-を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
++主要な手掛かりは、救命艇の座席下ではなく船首側の収納箱に船員の日誌があり、黒い箱を開けた直後から同じ
++夢を見る者が増えたと記されている。関係する人物は漁師の倉田源次であり、最初からすべてを話すわけではな
++い。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、操船判定に失敗するたび船体耐久が減少し、二度失敗すると帰路に使える時間が短くなる。
+ 場面の終了後は、日誌の最後のページに描かれた三角形の目印を探すと、島の海食洞へ続く上陸地点が見つかる。
+ 重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-5" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 5</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">ルール</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">重要アイテム: 碑文の写し</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">重要アイテム: 碑文の写し<mark class="char-added"> / 銀色の封印鍵</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added"> / 銀色の封印鍵</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">描写</span>
+                <span class="priority-badge low">軽微変更</span>
+              </div>
+              <h3>誤字・表記修正</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">が高まる。場面の終了後は、戸塚の証言<mark class="char-changed">と</mark>碑文を組み合わせることで、船長が箱を地下神殿へ運び儀式を止めよ<mark class="char-removed">
+</mark>うとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">が高まる。場面の終了後は、戸塚の証言<mark class="char-changed">、</mark>碑文<mark class="char-added">、銀色の封印鍵</mark>を組み合わせることで、船長が箱を地下神殿へ運<mark class="char-added">
+</mark>び儀式を止めようとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">と</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">、</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">、銀色の封印鍵</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">
+</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: LOW</span>
+                    <span class="raw-badge">change_type: TYPO_FIXED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「ITEM」が競合し、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
               <div class="technical-details-content"><pre>--- before / Page 5
 +++ after / Page 5
-@@ -1 +1 @@
--月明かりが静かに差していた。
-+薄明かりが静かに差していた。</pre></div>
+@@ -4,7 +4,7 @@
+ 応急手当 50 / 考古学 30 / 目星 50
+ SANチェック: 1/1D4
+ 分岐条件: 戸塚を救助すると封印手順の一部を教えてもらえる
+-重要アイテム: 碑文の写し
++重要アイテム: 碑文の写し / 銀色の封印鍵
+ 舞台は無人島の断崖下に口を開ける海食洞と、潮位に合わせて現れる石造りの通路。天井から落ちる水滴は一定
+ の旋律を刻み、壁面の貝殻模様は見る角度によって人の横顔へ変わる。KPは最初に音、匂い、足元の感触を順に
+ 描写し、危険を断定せず日常にも見える余地を残す。同行者には探索者の判断を待ってから発言させる。
+@@ -16,5 +16,5 @@
+ ている。関係する人物は負傷した機関士・戸塚晃であり、最初からすべてを話すわけではない。別の証拠を提示
+ すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、強い光や大声を使うと洞窟内の徘徊者が接近し、退路となる細い石橋の上で遭遇する可能性
+-が高まる。場面の終了後は、戸塚の証言と碑文を組み合わせることで、船長が箱を地下神殿へ運び儀式を止めよ
+-うとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
++が高まる。場面の終了後は、戸塚の証言、碑文、銀色の封印鍵を組み合わせることで、船長が箱を地下神殿へ運
++び儀式を止めようとしていると判明する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-6" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 6</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">ルール</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">分岐条件: 碑文<mark class="char-changed">と</mark>録音を所持していれば再封印ルートを選択できる</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">分岐条件: 碑文<mark class="char-changed">、</mark>録音<mark class="char-added">、銀色の封印鍵</mark>を所持していれば再封印ルートを選択できる</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">と</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">、</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">、銀色の封印鍵</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">ルール</span>
+                <span class="priority-badge medium">変更あり</span>
+              </div>
+              <h3>シナリオ構成変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め<mark class="char-changed">、</mark>再封印を選ぶ<mark class="char-changed">と儀式中に</mark>幻覚<mark class="char-removed">へ耐える</mark>判定<mark class="char-changed">が
+必要</mark>に<mark class="char-changed">な</mark>る。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によってクライマックスの敵と<mark class="char-removed">
+</mark>脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め<mark class="char-changed">る。</mark>再封印を選ぶ<mark class="char-changed">場合、銀色の封印鍵があれば
+最初の</mark>幻覚判定<mark class="char-changed">を自動成功</mark>に<mark class="char-changed">でき</mark>る。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によっ<mark class="char-added">
+</mark>てクライマックスの敵と脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示<mark class="char-added">
+</mark>する。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">、</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">る。</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">と儀式中に</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">場合、銀色の封印鍵があれば
+最初の</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">へ耐える</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">が
+必要</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">を自動成功</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">な</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">でき</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">
+</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: MEDIUM</span>
+                    <span class="raw-badge">change_type: SCENARIO_STRUCTURE_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「場面、クライマックス」が一致し、スコア6で他候補を上回ったためSCENARIO。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 6
++++ after / Page 6
+@@ -3,7 +3,7 @@
+ 第6章 地下神殿の選択
+ 心理学 50 / クトゥルフ神話 10
+ SANチェック: 1/1D6
+-分岐条件: 碑文と録音を所持していれば再封印ルートを選択できる
++分岐条件: 碑文、録音、銀色の封印鍵を所持していれば再封印ルートを選択できる
+ 重要アイテム: 黒い箱
+ 舞台は島の中心へ降りる螺旋坑道と、海水が薄く床を覆う地下神殿。柱の影は探索者の動きより半拍遅れて揺れ、
+ 遠くから聞こえる祈りは知っている人物の声へ次々と変化する。KPは最初に音、匂い、足元の感触を順に描写し、
+@@ -15,6 +15,7 @@
+ 主要な手掛かりは、床の星図には満潮までの残り時間と、箱を閉じるために四つの留め金を決まった順番で操作
+ する図が刻まれている。関係する人物は白鷺丸船長・久世隆文であり、最初からすべてを話すわけではない。別
+ の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+-想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始め、再封印を選ぶと儀式中に幻覚へ耐える判定が
+-必要になる。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によってクライマックスの敵と
+-脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
++想定される危険は、箱を力任せに破壊すると洞窟全体が崩れ始める。再封印を選ぶ場合、銀色の封印鍵があれば
++最初の幻覚判定を自動成功にできる。場面の終了後は、選択した手段、救助した人物、収集した証拠の数によっ
++てクライマックスの敵と脱出時間が変化する。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示
++する。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-7" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 7</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">描写</span>
+                <span class="priority-badge low">軽微変更</span>
+              </div>
+              <h3>誤字・表記修正</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">回避 <mark class="char-changed">5</mark>0 / 封印操作 50</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">回避 <mark class="char-changed">6</mark>0 / 封印操作 50</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">5</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">6</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: LOW</span>
+                    <span class="raw-badge">change_type: TYPO_FIXED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 既知カテゴリを示す明確なキーワードがなく、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">ルール</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">分岐条件: <mark class="char-changed">三</mark>ラウンド以内に封印を完了すると全員で脱出できる</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">分岐条件: <mark class="char-changed">四</mark>ラウンド以内に封印を完了すると全員で脱出できる</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">三</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">四</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">ルール</span>
+                <span class="priority-badge high">確認推奨</span>
+              </div>
+              <h3>NPC関係性変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">だけ行動を遅らせられる。関係する人物は潮騒のもの（HP <mark class="char-changed">18</mark>）であり、最初からすべてを話すわけではない。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">だけ行動を遅らせられる。関係する人物は潮騒のもの（HP <mark class="char-changed">24</mark>）であり、最初からすべてを話すわけではない。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">18</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">24</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: NPC</span>
+                    <span class="raw-badge">severity: HIGH</span>
+                    <span class="raw-badge">change_type: NPC_RELATIONSHIP_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「人物」が一致し、スコア3で他候補を上回ったためNPC。 重要度判定: 手掛かり情報の変更を検出したためHIGH。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 7
++++ after / Page 7
+@@ -1,9 +1,9 @@
+ TRPG Scenario Diff Sample - 霧港の残響
+ Page 7
+ 第7章 潮騒のもの
+-回避 50 / 封印操作 50
++回避 60 / 封印操作 50
+ SANチェック: 1D3/1D10
+-分岐条件: 三ラウンド以内に封印を完了すると全員で脱出できる
++分岐条件: 四ラウンド以内に封印を完了すると全員で脱出できる
+ 重要アイテム: 起動済みの録音機
+ 舞台は崩れ始めた地下神殿の中央広間と、海へ直結する巨大な縦穴。水面から伸びる影は柱より太く、濡れた石
+ 床には探索者の人数より一つ多い足跡が出口へ向かって続いている。KPは最初に音、匂い、足元の感触を順に描
+@@ -13,7 +13,7 @@
+ て漁船まで戻ること。必須情報は会話、現場の痕跡、持ち物の三経路に置き、失敗は時間経過か次の場面での不
+ 利として処理する。
+ 主要な手掛かりは、怪物は灯台の録音と同じ周期の音に反応して動きを止めるため、録音機を使えば一ラウンド
+-だけ行動を遅らせられる。関係する人物は潮騒のもの（HP 18）であり、最初からすべてを話すわけではない。
++だけ行動を遅らせられる。関係する人物は潮騒のもの（HP 24）であり、最初からすべてを話すわけではない。
+ 別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、戦闘だけで倒そうとすると増援が現れるため、怪物の注意をそらす役と封印を進める役を明
+ 確に分ける必要がある。場面の終了後は、封印の成否と船体耐久に応じて、静かな帰還、追跡を受ける帰還、島</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-8" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 8</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">SAN</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">SAN回復: 1D<mark class="char-changed">4</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">SAN回復: 1D<mark class="char-changed">6</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">4</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">6</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">技能</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">報酬: 生還で信用 +<mark class="char-changed">5</mark>、全員救助で追加の技能成長判定一回</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">報酬: 生還で信用 +<mark class="char-changed">10</mark>、全員救助で追加の技能成長判定一回</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">5</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">10</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">描写</span>
+                <span class="priority-badge low">軽微変更</span>
+              </div>
+              <h3>誤字・表記修正</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録<mark class="char-changed">し、継続</mark>探索者には次回導入へつな<mark class="char-removed">
+</mark>がる<mark class="char-changed">個別</mark>情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録<mark class="char-changed">する。銀色の封印鍵を持ち帰った</mark>探<mark class="char-added">
+</mark>索者には次回導入へつながる<mark class="char-changed">夢の</mark>情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示<mark class="char-added">
+</mark>する。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">し、継続</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">する。銀色の封印鍵を持ち帰った</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-removed">
+</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after">（なし）</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">個別</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">夢の</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">
+</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: LOW</span>
+                    <span class="raw-badge">change_type: TYPO_FIXED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 候補「SCENARIO」が競合し、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 8
++++ after / Page 8
+@@ -2,9 +2,9 @@
+ Page 8
+ 第8章 夜明けの帰港
+ 信用 40 / 説得 50
+-SAN回復: 1D4
++SAN回復: 1D6
+ 分岐条件: 封印成功かつ生存者救助でグッドエンド
+-報酬: 生還で信用 +5、全員救助で追加の技能成長判定一回
++報酬: 生還で信用 +10、全員救助で追加の技能成長判定一回
+ 舞台は霧が薄れ始めた海上と、家族たちがランプを掲げて待つ汐見町の桟橋。東の空が白むにつれて霧笛は遠ざ
+ かるが、黒い箱を見た者の耳には波音に混じって低い囁きが残り続ける。KPは最初に音、匂い、足元の感触を順
+ に描写し、危険を断定せず日常にも見える余地を残す。同行者には探索者の判断を待ってから発言させる。
+@@ -16,5 +16,6 @@
+ 可能性が示される。関係する人物は港湾職員と白鷺丸乗員の家族たちであり、最初からすべてを話すわけではな
+ い。別の証拠を提示すると追加情報を開示し、KPは探索者が背景を推測する時間を取る。
+ 想定される危険は、証拠をすべて隠した場合は町の噂が独り歩きし、公表した場合は外部組織が黒い箱の調査へ
+-介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録し、継続探索者には次回導入へつな
+-がる個別情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示する。
++介入する。場面の終了後は、生還者数、封印の成否、証拠の公開方針を記録する。銀色の封印鍵を持ち帰った探
++索者には次回導入へつながる夢の情報を渡す。重要な選択の前には、判明済みの事実と残り時間を簡潔に再提示
++する。</pre></div>
             </details>
         </details>
         <p class="page-filter-empty" id="page-filter-empty" hidden>差分のあるページはありません。</p>
@@ -1231,7 +2858,7 @@
       const resultCount = document.getElementById("table-result-count");
       const clearButton = document.getElementById("clear-table-filters");
       const sortButtons = document.querySelectorAll("[data-sort-mode]");
-      let sortMode = "page-asc";
+      let sortMode = "priority-high";
       let searchTimer = 0;
       const expandedPages = new Set();
       const reportId = document.body.dataset.reportId || location.pathname;
@@ -1378,7 +3005,7 @@
         pageMax.value = "";
         beforeSearch.value = "";
         afterSearch.value = "";
-        sortMode = "page-asc";
+        sortMode = "priority-high";
         applyTableConditions();
       });
 
