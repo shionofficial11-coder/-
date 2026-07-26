@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRPGシナリオ更新差分レポート</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --background: #f4f6f8;
+      --surface: #ffffff;
+      --border: #d9e0e7;
+      --text: #18212b;
+      --muted: #5f6b78;
+      --accent: #315efb;
+      --added-bg: #e8f7ed;
+      --added-text: #176f36;
+      --removed-bg: #ffebea;
+      --removed-text: #a62a25;
+      --changed-bg: #fff5c2;
+      --changed-text: #725700;
+      --header-bg: #edf2ff;
+      --critical-bg: #fee4e2;
+      --critical-text: #b42318;
+      --high-bg: #ffead5;
+      --high-text: #b54708;
+      --medium-bg: #fff6cc;
+      --medium-text: #765b00;
+      --low-bg: #f2f4f7;
+      --low-text: #475467;
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font-family: "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
+    }
+    button, input, select { font: inherit; }
+
+    .layout { min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: 220px;
+      overflow-y: auto;
+      padding: 24px 16px;
+      background: #172033;
+      color: #ffffff;
+    }
+    .sidebar h1 { margin: 0 8px 8px; font-size: 18px; }
+    .sidebar-summary { margin: 0 8px 14px; color: #b9c3d4; font-size: 13px; line-height: 1.6; }
+    .filter-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 8px 18px; }
+    .filter-button {
+      padding: 7px 8px;
+      border: 1px solid #526078;
+      border-radius: 6px;
+      background: transparent;
+      color: #d9e2f0;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .filter-button:hover { background: #293650; }
+    .filter-button.active { border-color: #8eabff; background: var(--accent); color: #ffffff; }
+    .page-links { display: grid; gap: 6px; }
+    .page-link {
+      display: flex;
+      justify-content: space-between;
+      padding: 9px 10px;
+      border-radius: 7px;
+      color: #e9eef7;
+      text-decoration: none;
+    }
+    .page-link:hover { background: #293650; }
+    .page-link.changed { color: #ffd79a; }
+    .marker { font-size: 12px; }
+
+    main { margin-left: 220px; padding: 28px; }
+    .panel {
+      margin-bottom: 20px;
+      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .report-header h2 { margin: 0 0 12px; font-size: 25px; }
+    .metadata { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--muted); font-size: 14px; }
+    .page-stats, .update-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .stat { padding: 12px; border: 1px solid var(--border); border-radius: 8px; background: #fafbfc; }
+    .stat span { display: block; color: var(--muted); font-size: 12px; }
+    .stat strong { display: block; margin-top: 3px; font-size: 22px; }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 15px; color: var(--muted); font-size: 13px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .legend-color { width: 13px; height: 13px; border: 1px solid var(--border); border-radius: 3px; }
+    .legend-color.added { background: var(--added-bg); }
+    .legend-color.removed { background: var(--removed-bg); }
+    .legend-color.changed { background: var(--changed-bg); }
+
+    .changed-pages h2, .change-table-section h2, .analysis-summary h2 { margin: 0 0 8px; font-size: 21px; }
+    .changed-page-links { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .changed-page-link {
+      padding: 7px 10px;
+      border: 1px solid #b8c6f8;
+      border-radius: 7px;
+      background: #f3f6ff;
+      color: #2948a2;
+      text-decoration: none;
+      font-weight: 700;
+    }
+    .changed-page-link:hover { background: #e4eaff; }
+
+    .section-description, .analysis-notice { color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .active-conditions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 12px;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 13px;
+    }
+    .condition-label { color: var(--muted); }
+    .condition-chip { padding: 4px 8px; border-radius: 999px; background: #e8edff; color: #34499b; }
+    .result-count { margin-left: auto; font-weight: 700; }
+    .clear-button {
+      padding: 5px 9px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .table-scroll { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; }
+    .change-table { width: 100%; min-width: 1120px; table-layout: fixed; border-collapse: collapse; background: var(--surface); }
+    .change-table col.type-priority { width: 170px; }
+    .change-table col.page { width: 100px; }
+    .change-table col.before, .change-table col.after { width: 245px; }
+    .change-table col.focus { width: 240px; }
+    .change-table col.action { width: 120px; }
+    .change-table th, .change-table td { padding: 11px 12px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); vertical-align: top; text-align: left; }
+    .change-table th:last-child, .change-table td:last-child { border-right: 0; }
+    .change-table thead th { position: sticky; top: 0; z-index: 2; background: #eef2f7; font-size: 13px; }
+    .change-page-group:last-of-type tr:last-child td { border-bottom: 0; }
+    .change-summary-row:hover { background: #fafcff; }
+    .column-menu > summary { cursor: pointer; list-style: none; user-select: none; }
+    .column-menu > summary::-webkit-details-marker { display: none; }
+    .column-menu-panel { display: grid; gap: 7px; margin-top: 9px; min-width: 118px; }
+    .column-menu-panel label { color: var(--muted); font-size: 11px; }
+    .column-menu-panel select, .column-menu-panel input { width: 100%; min-width: 0; padding: 6px; border: 1px solid #b8c1cc; border-radius: 5px; background: #ffffff; }
+    .sort-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .sort-button { padding: 5px; border: 1px solid #b8c1cc; border-radius: 5px; background: #ffffff; cursor: pointer; font-size: 11px; }
+    .sort-button.active { border-color: var(--accent); background: #e8edff; color: #2948a2; }
+    .page-range { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 4px; }
+    .priority-badge, .type-badge, .raw-badge { display: inline-block; padding: 4px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .priority-badge.critical { background: var(--critical-bg); color: var(--critical-text); }
+    .priority-badge.high { background: var(--high-bg); color: var(--high-text); }
+    .priority-badge.medium { background: var(--medium-bg); color: var(--medium-text); }
+    .priority-badge.low { background: var(--low-bg); color: var(--low-text); }
+    .type-list { display: flex; flex-wrap: wrap; gap: 5px; }
+    .type-badge { background: #e8edff; color: #34499b; }
+    .raw-badge { background: #eef1f4; color: #45515f; }
+    .page-toggle { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: var(--accent); cursor: pointer; font-weight: 700; }
+    .expand-icon { display: inline-block; width: 1em; }
+    .preview-list { display: grid; gap: 5px; }
+    .preview-text {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      color: #354150;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+    .more-changes { color: var(--muted); font-size: 11px; }
+    .row-actions { display: grid; gap: 6px; }
+    .row-action { padding: 6px 8px; border: 1px solid #b8c6f8; border-radius: 6px; background: #f3f6ff; color: #2948a2; text-align: center; text-decoration: none; cursor: pointer; font-size: 12px; }
+    .detail-row td { padding: 0; background: #f8fafc; }
+    .lazy-detail { padding: 18px; }
+    .lazy-placeholder { margin: 0; color: var(--muted); }
+    .change-detail { margin-bottom: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+    .change-detail:last-child { margin-bottom: 0; }
+    .change-detail-header { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .change-detail h3 { margin: 9px 0; font-size: 15px; }
+    .full-text-grid, .analysis-evidence-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+    .full-text-grid section, .analysis-evidence-grid section { min-width: 0; }
+    .full-text-grid strong, .analysis-evidence-grid strong { display: block; margin-bottom: 4px; color: var(--muted); font-size: 11px; }
+    .full-change-text { min-height: 0; max-height: 220px; padding: 10px; border: 1px solid var(--border); border-radius: 5px; background: #f8fafb; font-size: 12px; }
+    .highlight-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+    .char-removed { padding: 1px 2px; border-radius: 3px; background: var(--removed-bg); color: var(--removed-text); text-decoration: line-through; }
+    .char-added { padding: 1px 2px; border-radius: 3px; background: var(--added-bg); color: var(--added-text); }
+    .char-changed { padding: 1px 2px; border-radius: 3px; background: var(--changed-bg); color: var(--changed-text); font-weight: 700; }
+    .change-focus-list { display: grid; gap: 8px; margin-top: 10px; }
+    .change-focus { display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; padding: 9px; border: 1px solid var(--border); border-radius: 7px; background: #ffffff; }
+    .focus-before, .focus-after { min-width: 0; overflow-wrap: anywhere; }
+    .focus-arrow { justify-self: center; color: var(--muted); font-weight: 700; }
+    .technical-details { margin-top: 12px; border: 1px solid var(--border); border-radius: 8px; background: #f8fafc; }
+    .technical-details > summary { padding: 10px 12px; color: #45515f; cursor: pointer; font-size: 12px; font-weight: 700; }
+    .technical-details-content { padding: 0 12px 12px; }
+    .technical-details pre { min-height: 0; max-height: 360px; border: 1px solid var(--border); border-radius: 6px; background: #ffffff; }
+    .analysis-reason { margin: 9px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .detail-diff { margin-top: 14px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+    .detail-diff h3 { margin: 0; padding: 10px 12px; background: #eef2f7; font-size: 14px; }
+    .empty-table { padding: 28px !important; color: var(--muted); text-align: center !important; }
+
+    .analysis-summary { background: linear-gradient(135deg, #ffffff, #f8faff); }
+    .analysis-notice { margin: 0 0 14px; padding: 10px 12px; border-left: 4px solid var(--accent); background: #edf2ff; color: #334f98; }
+    .analysis-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 16px; }
+    .analysis-columns h3 { margin: 0 0 8px; font-size: 15px; }
+    .analysis-columns ul { margin: 0; padding-left: 20px; line-height: 1.7; }
+    .analysis-empty { margin: 0; color: var(--muted); }
+
+    .page-analysis { padding: 16px 18px; border-bottom: 1px solid var(--border); background: #fbfcff; }
+    .page-analysis h4 { margin: 0 0 10px; font-size: 15px; }
+    .analysis-change { margin-bottom: 10px; padding: 13px 14px; border: 1px solid var(--border); border-left-width: 5px; border-radius: 8px; background: var(--surface); }
+    .analysis-change:last-child { margin-bottom: 0; }
+    .analysis-change.critical { border-left-color: var(--critical-text); }
+    .analysis-change.high { border-left-color: var(--high-text); }
+    .analysis-change.medium { border-left-color: var(--medium-text); }
+    .analysis-change.low { border-left-color: #98a2b3; }
+    .analysis-change-header { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .analysis-change-title { margin: 8px 0 5px; font-weight: 700; }
+    .analysis-evidence { margin-top: 9px; }
+    .analysis-evidence summary { color: var(--accent); font-size: 12px; cursor: pointer; }
+    .analysis-evidence-text { min-height: 0; max-height: 180px; padding: 9px; border: 1px solid var(--border); border-radius: 5px; background: #f8fafb; font-size: 12px; }
+    .page-change-block { padding: 16px 18px; border-bottom: 1px solid var(--border); background: #fbfcff; }
+    .page-change-block h3 { margin: 9px 0 12px; font-size: 15px; }
+    .page-technical-diff { margin: 14px 18px 18px; }
+
+    .page-section {
+      margin-bottom: 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      scroll-margin-top: 16px;
+      content-visibility: auto;
+      contain-intrinsic-size: 62px;
+    }
+    .page-heading { display: flex; align-items: center; gap: 10px; margin: 0; padding: 15px 18px; border-bottom: 1px solid var(--border); font-size: 18px; cursor: pointer; list-style: none; }
+    .page-heading::-webkit-details-marker { display: none; }
+    .page-section:not([open]) .page-heading { border-bottom: 0; }
+    .chevron { margin-left: auto; color: var(--muted); transition: transform 0.16s ease; }
+    .page-section[open] .chevron { transform: rotate(180deg); }
+    .badge { padding: 3px 8px; border-radius: 999px; background: #edf0f3; color: var(--muted); font-size: 12px; }
+    .badge.changed { background: var(--changed-bg); color: var(--changed-text); }
+    .badge.added { background: var(--added-bg); color: var(--added-text); }
+    .badge.removed { background: var(--removed-bg); color: var(--removed-text); }
+    .comparison-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .column { min-width: 0; border-right: 1px solid var(--border); }
+    .column:last-child { border-right: 0; }
+    .column h4 { margin: 0; padding: 11px 14px; background: #f8fafb; border-bottom: 1px solid var(--border); font-size: 14px; }
+    pre { min-height: 170px; max-height: 560px; margin: 0; overflow: auto; padding: 14px; white-space: pre-wrap; overflow-wrap: anywhere; font-family: "Cascadia Mono", "MS Gothic", monospace; font-size: 13px; line-height: 1.55; }
+    .empty { color: #8a949f; }
+    .diff-line { display: block; min-height: 1.55em; padding: 0 4px; }
+    .diff-marker { display: inline-block; width: 1.5em; font-weight: 700; user-select: none; }
+    .diff-line.added { background: var(--added-bg); color: var(--added-text); }
+    .diff-line.removed { background: var(--removed-bg); color: var(--removed-text); }
+    .diff-line.changed { background: var(--changed-bg); color: var(--changed-text); }
+    .diff-line.header { background: var(--header-bg); color: #334f98; }
+    .page-filter-empty { padding: 28px; border: 1px dashed var(--border); border-radius: 12px; background: var(--surface); color: var(--muted); text-align: center; }
+
+    @media (max-width: 1000px) {
+      .sidebar { position: static; width: auto; }
+      .page-links { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+      main { margin-left: 0; padding: 18px; }
+      .comparison-grid, .analysis-columns, .full-text-grid, .analysis-evidence-grid { grid-template-columns: 1fr; }
+      .column { border-right: 0; border-bottom: 1px solid var(--border); }
+      .column:last-child { border-bottom: 0; }
+    }
+  </style>
+</head>
+<body data-report-id="sprint3_before.pdf--sprint3_after.pdf--2026-07-26 11:02:45 東京 (標準時)">
+  <div class="layout">
+    <aside class="sidebar">
+      <h1>ページ一覧</h1>
+      <p class="sidebar-summary">
+        全5ページ<br>
+        変更あり 5ページ<br>
+        変更なし 0ページ
+      </p>
+      <div class="filter-controls" role="group" aria-label="ページ表示フィルター">
+        <button class="filter-button active" type="button" data-page-filter="all" aria-pressed="true">全ページ</button>
+        <button class="filter-button" type="button" data-page-filter="changed" aria-pressed="false">差分のみ</button>
+      </div>
+      <nav class="page-links" aria-label="ページ一覧">
+        <a class="page-link changed" href="#page-1" data-page-jump data-changed="true">
+          <span>Page 1</span>
+<span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-2" data-page-jump data-changed="true">
+          <span>Page 2</span>
+<span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-3" data-page-jump data-changed="true">
+          <span>Page 3</span>
+<span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-4" data-page-jump data-changed="true">
+          <span>Page 4</span>
+<span class="marker">●</span>        </a>
+        <a class="page-link changed" href="#page-5" data-page-jump data-changed="true">
+          <span>Page 5</span>
+<span class="marker">●</span>        </a>
+      </nav>
+    </aside>
+
+    <main>
+      <header class="panel report-header">
+        <h2>TRPGシナリオ更新差分レポート</h2>
+        <div class="metadata">
+          <span><strong>変更前:</strong> sprint3_before.pdf</span>
+          <span><strong>変更後:</strong> sprint3_after.pdf</span>
+          <span><strong>生成日時:</strong> 2026-07-26 11:02:45 東京 (標準時)</span>
+        </div>
+        <div class="page-stats" aria-label="比較結果">
+          <div class="stat"><span>総ページ数</span><strong>5</strong></div>
+          <div class="stat"><span>変更ページ</span><strong>5</strong></div>
+          <div class="stat"><span>追加ページ</span><strong>0</strong></div>
+          <div class="stat"><span>削除ページ</span><strong>0</strong></div>
+        </div>
+        <div class="legend" aria-label="差分色の凡例">
+          <span class="legend-item"><span class="legend-color added"></span>追加</span>
+          <span class="legend-item"><span class="legend-color removed"></span>削除</span>
+          <span class="legend-item"><span class="legend-color changed"></span>変更</span>
+        </div>
+      </header>
+
+      <section class="panel changed-pages" aria-labelledby="changed-pages-title">
+        <h2 id="changed-pages-title">変更ページ一覧</h2>
+        <div class="changed-page-links">
+          <a class="changed-page-link" href="#page-1" data-page-jump>P1</a>
+          <a class="changed-page-link" href="#page-2" data-page-jump>P2</a>
+          <a class="changed-page-link" href="#page-3" data-page-jump>P3</a>
+          <a class="changed-page-link" href="#page-4" data-page-jump>P4</a>
+          <a class="changed-page-link" href="#page-5" data-page-jump>P5</a>
+        </div>
+      </section>
+
+      <section class="panel change-table-section" aria-labelledby="change-table-title">
+        <h2 id="change-table-title">KP向け変更一覧</h2>
+        <p class="section-description">初期表示はページ番号順です。列見出しから絞り込み・検索・並び替えができます。</p>
+        <div class="update-stats" aria-label="今回の更新概要">
+          <div class="stat"><span>人物関連</span><strong>1</strong></div>
+          <div class="stat"><span>アイテム関連</span><strong>1</strong></div>
+          <div class="stat"><span>ルール変更</span><strong>1</strong></div>
+          <div class="stat"><span>描写変更</span><strong>1</strong></div>
+        </div>
+        <div class="active-conditions" id="active-conditions" aria-live="polite">
+          <span class="condition-label">現在の表示:</span>
+          <span id="condition-chips"></span>
+          <span class="result-count" id="table-result-count">5ページ</span>
+          <button class="clear-button" id="clear-table-filters" type="button">条件をクリア</button>
+        </div>
+
+        <div class="table-scroll" role="region" aria-label="KP向け変更一覧テーブル" tabindex="0">
+          <table class="change-table" id="kp-change-table">
+            <colgroup>
+              <col class="type-priority"><col class="page"><col class="before"><col class="after"><col class="focus"><col class="action">
+            </colgroup>
+            <thead>
+              <tr>
+                <th scope="col">
+                  <details class="column-menu">
+                    <summary>変更種別・優先度 ▾</summary>
+                    <div class="column-menu-panel">
+                      <label for="type-filter">変更種別</label>
+                      <select id="type-filter">
+                        <option value="all">全て</option>
+                        <option value="人物">人物</option>
+                        <option value="アイテム">アイテム</option>
+                        <option value="場所">場所</option>
+                        <option value="ルール">ルール</option>
+                        <option value="描写">描写</option>
+                        <option value="報酬">報酬</option>
+                        <option value="技能">技能</option>
+                        <option value="SAN">SAN</option>
+                        <option value="その他">その他</option>
+                      </select>
+                      <label for="priority-filter">絞り込み</label>
+                      <select id="priority-filter">
+                        <option value="all">全て</option>
+                        <option value="CRITICAL">要確認</option>
+                        <option value="HIGH">確認推奨</option>
+                        <option value="MEDIUM">変更あり</option>
+                        <option value="LOW">軽微変更</option>
+                      </select>
+                      <span class="condition-label">並び替え</span>
+                      <div class="sort-buttons">
+                        <button class="sort-button" type="button" data-sort-mode="priority-high">高い順</button>
+                        <button class="sort-button" type="button" data-sort-mode="priority-low">低い順</button>
+                      </div>
+                    </div>
+                  </details>
+                </th>
+                <th scope="col">
+                  <details class="column-menu">
+                    <summary>ページ ▾</summary>
+                    <div class="column-menu-panel">
+                      <span class="condition-label">並び替え</span>
+                      <div class="sort-buttons">
+                        <button class="sort-button active" type="button" data-sort-mode="page-asc">昇順</button>
+                        <button class="sort-button" type="button" data-sort-mode="page-desc">降順</button>
+                      </div>
+                      <label>ページ範囲</label>
+                      <div class="page-range">
+                        <input id="page-min" type="number" min="1" inputmode="numeric" aria-label="開始ページ">
+                        <span>〜</span>
+                        <input id="page-max" type="number" min="1" inputmode="numeric" aria-label="終了ページ">
+                      </div>
+                    </div>
+                  </details>
+                </th>
+                <th scope="col">
+                  <details class="column-menu">
+                    <summary>変更前 ▾</summary>
+                    <div class="column-menu-panel">
+                      <label for="before-search">全文検索</label>
+                      <input id="before-search" type="search" placeholder="例: 鍵">
+                    </div>
+                  </details>
+                </th>
+                <th scope="col">
+                  <details class="column-menu">
+                    <summary>変更後 ▾</summary>
+                    <div class="column-menu-panel">
+                      <label for="after-search">全文検索</label>
+                      <input id="after-search" type="search" placeholder="例: SAN">
+                    </div>
+                  </details>
+                </th>
+                <th scope="col">変更箇所</th>
+                <th scope="col">操作</th>
+              </tr>
+            </thead>
+            <tbody
+              class="change-page-group"
+              data-page="1"
+              data-priority="MEDIUM"
+              data-priority-rank="2"
+              data-types="人物"
+              data-before-search="npc名: 古川"
+              data-after-search="npc名: 神崎"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <div class="type-list"><span class="type-badge">人物</span></div>
+                  <p><span class="priority-badge medium">変更あり</span></p>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="1" aria-expanded="false" aria-controls="kp-details-1">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P1
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">NPC名: 古川</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">NPC名: 神崎</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">古川 → 神崎</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="1">全文表示</button>
+                    <a class="row-action" href="#page-1" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-1" hidden>
+                <td colspan="6">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">人物</span>
+                          <span class="priority-badge medium">変更あり</span>
+                        </div>
+                        <h3>Page 1 — NPC名変更: NPC名: 古川 → NPC名: 神崎</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">NPC名: <mark class="char-changed">古川</mark></pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">NPC名: <mark class="char-changed">神崎</mark></pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">古川</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">神崎</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: NPC</span>
+                              <span class="raw-badge">severity: MEDIUM</span>
+                              <span class="raw-badge">change_type: NPC_NAME_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「npc」に一致したためNPC。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 1
++++ after / Page 1
+@@ -1,2 +1,2 @@
+-NPC名: 古川
++NPC名: 神崎
+ 案内役である。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-1" data-page-jump>Page 1 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              class="change-page-group"
+              data-page="2"
+              data-priority="MEDIUM"
+              data-priority-rank="2"
+              data-types="アイテム"
+              data-before-search=""
+              data-after-search="アイテム: 銀色の鍵を追加。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <div class="type-list"><span class="type-badge">アイテム</span></div>
+                  <p><span class="priority-badge medium">変更あり</span></p>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="2" aria-expanded="false" aria-controls="kp-details-2">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P2
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">（なし）</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">アイテム: 銀色の鍵を追加。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">（なし） → アイテム: 銀色の鍵を追加。</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="2">全文表示</button>
+                    <a class="row-action" href="#page-2" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-2" hidden>
+                <td colspan="6">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">アイテム</span>
+                          <span class="priority-badge medium">変更あり</span>
+                        </div>
+                        <h3>Page 2 — アイテム追加: アイテム: 銀色の鍵を追加。</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">（なし）</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text"><mark class="char-added">アイテム: 銀色の鍵を追加。</mark></pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">アイテム: 銀色の鍵を追加。</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: ITEM</span>
+                              <span class="raw-badge">severity: MEDIUM</span>
+                              <span class="raw-badge">change_type: ITEM_ADDED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「アイテム」に一致したためITEM。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 2
++++ after / Page 2
+@@ -0,0 +1 @@
++アイテム: 銀色の鍵を追加。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-2" data-page-jump>Page 2 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              class="change-page-group"
+              data-page="3"
+              data-priority="CRITICAL"
+              data-priority-rank="0"
+              data-types="ルール"
+              data-before-search="分岐条件: 鍵を持っていればaルート。"
+              data-after-search="分岐条件: 鍵と手紙を持っていればbルート。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <div class="type-list"><span class="type-badge">ルール</span></div>
+                  <p><span class="priority-badge critical">要確認</span></p>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="3" aria-expanded="false" aria-controls="kp-details-3">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P3
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">分岐条件: 鍵を持っていればAルート。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">分岐条件: 鍵と手紙を持っていればBルート。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">（なし） → と手紙 ほか1件</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="3">全文表示</button>
+                    <a class="row-action" href="#page-3" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-3" hidden>
+                <td colspan="6">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">ルール</span>
+                          <span class="priority-badge critical">要確認</span>
+                        </div>
+                        <h3>Page 3 — 分岐条件変更</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">分岐条件: 鍵を持っていれば<mark class="char-changed">A</mark>ルート。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">分岐条件: 鍵<mark class="char-added">と手紙</mark>を持っていれば<mark class="char-changed">B</mark>ルート。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before">（なし）</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-added">と手紙</span>
+                            </div>
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">A</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">B</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: SCENARIO</span>
+                              <span class="raw-badge">severity: CRITICAL</span>
+                              <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 3
++++ after / Page 3
+@@ -1 +1 @@
+-分岐条件: 鍵を持っていればAルート。
++分岐条件: 鍵と手紙を持っていればBルート。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-3" data-page-jump>Page 3 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              class="change-page-group"
+              data-page="4"
+              data-priority="LOW"
+              data-priority-rank="3"
+              data-types="場所"
+              data-before-search="探索者は廊下を進すす。"
+              data-after-search="探索者は廊下を進む。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <div class="type-list"><span class="type-badge">場所</span></div>
+                  <p><span class="priority-badge low">軽微変更</span></p>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="4" aria-expanded="false" aria-controls="kp-details-4">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P4
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">探索者は廊下を進すす。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">探索者は廊下を進む。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">すす → む</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="4">全文表示</button>
+                    <a class="row-action" href="#page-4" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-4" hidden>
+                <td colspan="6">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">場所</span>
+                          <span class="priority-badge low">軽微変更</span>
+                        </div>
+                        <h3>Page 4 — 誤字・表記修正</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text">探索者は廊下を進<mark class="char-changed">すす</mark>。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text">探索者は廊下を進<mark class="char-changed">む</mark>。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">すす</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">む</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: LOCATION</span>
+                              <span class="raw-badge">severity: LOW</span>
+                              <span class="raw-badge">change_type: TYPO_FIXED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「廊下」が一致し、スコア3で他候補を上回ったためLOCATION。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 4
++++ after / Page 4
+@@ -1 +1 @@
+-探索者は廊下を進すす。
++探索者は廊下を進む。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-4" data-page-jump>Page 4 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody
+              class="change-page-group"
+              data-page="5"
+              data-priority="LOW"
+              data-priority-rank="3"
+              data-types="描写"
+              data-before-search="月明かりが静かに差していた。"
+              data-after-search="薄明かりが静かに差していた。"
+            >
+              <tr class="change-summary-row">
+                <td>
+                  <div class="type-list"><span class="type-badge">描写</span></div>
+                  <p><span class="priority-badge low">軽微変更</span></p>
+                </td>
+                <td>
+                  <button class="page-toggle" type="button" data-expand-page="5" aria-expanded="false" aria-controls="kp-details-5">
+                    <span class="expand-icon" aria-hidden="true">▶</span>P5
+                  </button>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">月明かりが静かに差していた。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">薄明かりが静かに差していた。</span>                  </div>
+                </td>
+                <td>
+                  <div class="preview-list">
+<span class="preview-text">月 → 薄</span>                  </div>
+                </td>
+                <td>
+                  <div class="row-actions">
+                    <button class="row-action" type="button" data-expand-page="5">全文表示</button>
+                    <a class="row-action" href="#page-5" data-page-jump>詳細を見る</a>
+                  </div>
+                </td>
+              </tr>
+              <tr class="detail-row" id="kp-details-5" hidden>
+                <td colspan="6">
+                  <div class="lazy-detail" data-lazy-detail><p class="lazy-placeholder">詳細を読み込んでいます…</p></div>
+                  <template class="page-detail-template">
+                    <div class="page-full-details">
+                      <article class="change-detail">
+                        <div class="change-detail-header">
+                          <span class="type-badge">描写</span>
+                          <span class="priority-badge low">軽微変更</span>
+                        </div>
+                        <h3>Page 5 — 誤字・表記修正</h3>
+                        <div class="full-text-grid">
+                          <section>
+                            <strong>変更前（全文）</strong>
+                            <pre class="full-change-text highlight-text"><mark class="char-changed">月</mark>明かりが静かに差していた。</pre>
+                          </section>
+                          <section>
+                            <strong>変更後（全文）</strong>
+                            <pre class="full-change-text highlight-text"><mark class="char-changed">薄</mark>明かりが静かに差していた。</pre>
+                          </section>
+                        </div>
+                        <section>
+                          <h3>変更箇所</h3>
+                          <div class="change-focus-list">
+                            <div class="change-focus">
+                              <span class="focus-before char-changed">月</span>
+                              <span class="focus-arrow" aria-hidden="true">↓</span>
+                              <span class="focus-after char-changed">薄</span>
+                            </div>
+                          </div>
+                        </section>
+                        <details class="technical-details">
+                          <summary>詳細解析情報を表示</summary>
+                          <div class="technical-details-content">
+                            <div class="change-detail-header">
+                              <span class="raw-badge">category: OTHER</span>
+                              <span class="raw-badge">severity: LOW</span>
+                              <span class="raw-badge">change_type: TYPO_FIXED</span>
+                            </div>
+                            <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 既知カテゴリを示す明確なキーワードがなく、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                          </div>
+                        </details>
+                      </article>
+                      <details class="technical-details">
+                        <summary>技術者向け詳細（unified diff）を表示</summary>
+                        <div class="technical-details-content"><pre>--- before / Page 5
++++ after / Page 5
+@@ -1 +1 @@
+-月明かりが静かに差していた。
++薄明かりが静かに差していた。</pre></div>
+                      </details>
+                      <p><a class="row-action" href="#page-5" data-page-jump>Page 5 の通常差分へ移動</a></p>
+                    </div>
+                  </template>
+                </td>
+              </tr>
+            </tbody>
+            <tbody id="kp-table-empty" hidden><tr><td class="empty-table" colspan="6">現在の条件に一致する変更ページはありません。</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel analysis-summary" aria-labelledby="analysis-title">
+        <h2 id="analysis-title">自動解析の参考情報（TRPG自動解析結果）</h2>
+        <p class="analysis-notice">この分類はルールベース解析による推定結果です。最終判断は必ず元の差分内容を確認してください。</p>
+        <div class="analysis-columns">
+          <section>
+            <h3>カテゴリ集計</h3>
+<ul><li>NPC変更 1件</li><li>場所変更 1件</li><li>アイテム変更 1件</li><li>シナリオ構成変更 1件</li></ul>          </section>
+          <section>
+            <h3>KP確認推奨</h3>
+<ul><li>Page 3: 分岐条件変更を確認してください</li></ul>          </section>
+        </div>
+      </section>
+
+      <section aria-labelledby="normal-diff-title">
+        <h2 id="normal-diff-title">ページ別の通常差分</h2>
+        <details class="page-section" id="page-1" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 1</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">人物</span>
+                <span class="priority-badge medium">変更あり</span>
+              </div>
+              <h3>NPC名変更: NPC名: 古川 → NPC名: 神崎</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">NPC名: <mark class="char-changed">古川</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">NPC名: <mark class="char-changed">神崎</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">古川</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">神崎</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: NPC</span>
+                    <span class="raw-badge">severity: MEDIUM</span>
+                    <span class="raw-badge">change_type: NPC_NAME_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「npc」に一致したためNPC。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 1
++++ after / Page 1
+@@ -1,2 +1,2 @@
+-NPC名: 古川
++NPC名: 神崎
+ 案内役である。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-2" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 2</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">アイテム</span>
+                <span class="priority-badge medium">変更あり</span>
+              </div>
+              <h3>アイテム追加: アイテム: 銀色の鍵を追加。</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">（なし）</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text"><mark class="char-added">アイテム: 銀色の鍵を追加。</mark></pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">アイテム: 銀色の鍵を追加。</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: ITEM</span>
+                    <span class="raw-badge">severity: MEDIUM</span>
+                    <span class="raw-badge">change_type: ITEM_ADDED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「アイテム」に一致したためITEM。 重要度判定: 重要条件ルールには該当しない内容変更のためMEDIUM。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 2
++++ after / Page 2
+@@ -0,0 +1 @@
++アイテム: 銀色の鍵を追加。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-3" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 3</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">ルール</span>
+                <span class="priority-badge critical">要確認</span>
+              </div>
+              <h3>分岐条件変更</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">分岐条件: 鍵を持っていれば<mark class="char-changed">A</mark>ルート。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">分岐条件: 鍵<mark class="char-added">と手紙</mark>を持っていれば<mark class="char-changed">B</mark>ルート。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before">（なし）</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-added">と手紙</span>
+                    </div>
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">A</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">B</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: SCENARIO</span>
+                    <span class="raw-badge">severity: CRITICAL</span>
+                    <span class="raw-badge">change_type: BRANCH_CONDITION_CHANGED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 明示的な語「分岐条件」に一致したためSCENARIO。 重要度判定: シナリオ分岐条件の変更を検出したためCRITICAL。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 3
++++ after / Page 3
+@@ -1 +1 @@
+-分岐条件: 鍵を持っていればAルート。
++分岐条件: 鍵と手紙を持っていればBルート。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-4" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 4</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">場所</span>
+                <span class="priority-badge low">軽微変更</span>
+              </div>
+              <h3>誤字・表記修正</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text">探索者は廊下を進<mark class="char-changed">すす</mark>。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text">探索者は廊下を進<mark class="char-changed">む</mark>。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">すす</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">む</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: LOCATION</span>
+                    <span class="raw-badge">severity: LOW</span>
+                    <span class="raw-badge">change_type: TYPO_FIXED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 語「廊下」が一致し、スコア3で他候補を上回ったためLOCATION。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 4
++++ after / Page 4
+@@ -1 +1 @@
+-探索者は廊下を進すす。
++探索者は廊下を進む。</pre></div>
+            </details>
+        </details>
+        <details class="page-section" id="page-5" data-changed="true" data-status="changed">
+          <summary class="page-heading">
+            <span>Page 5</span>
+            <span class="badge changed">変更あり</span>
+            <span class="chevron" aria-hidden="true">⌄</span>
+          </summary>
+            <article class="page-change-block">
+              <div class="change-detail-header">
+                <span class="type-badge">描写</span>
+                <span class="priority-badge low">軽微変更</span>
+              </div>
+              <h3>誤字・表記修正</h3>
+              <div class="comparison-grid">
+                <section class="column">
+                  <h4>変更前</h4>
+                  <pre class="highlight-text"><mark class="char-changed">月</mark>明かりが静かに差していた。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更後</h4>
+                  <pre class="highlight-text"><mark class="char-changed">薄</mark>明かりが静かに差していた。</pre>
+                </section>
+                <section class="column">
+                  <h4>変更箇所</h4>
+                  <div class="change-focus-list">
+                    <div class="change-focus">
+                      <span class="focus-before char-changed">月</span>
+                      <span class="focus-arrow" aria-hidden="true">↓</span>
+                      <span class="focus-after char-changed">薄</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+              <details class="technical-details">
+                <summary>詳細解析情報を表示</summary>
+                <div class="technical-details-content">
+                  <div class="change-detail-header">
+                    <span class="raw-badge">category: OTHER</span>
+                    <span class="raw-badge">severity: LOW</span>
+                    <span class="raw-badge">change_type: TYPO_FIXED</span>
+                  </div>
+                  <p class="analysis-reason"><strong>判定根拠:</strong> カテゴリ判定: 既知カテゴリを示す明確なキーワードがなく、確信度が不足したためOTHER。 重要度判定: 変更前後が短く高類似度で、誤字修正候補のためLOW。</p>
+                </div>
+              </details>
+            </article>
+            <details class="technical-details page-technical-diff">
+              <summary>技術者向け詳細（unified diff）を表示</summary>
+              <div class="technical-details-content"><pre>--- before / Page 5
++++ after / Page 5
+@@ -1 +1 @@
+-月明かりが静かに差していた。
++薄明かりが静かに差していた。</pre></div>
+            </details>
+        </details>
+        <p class="page-filter-empty" id="page-filter-empty" hidden>差分のあるページはありません。</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (() => {
+      const table = document.getElementById("kp-change-table");
+      const emptyTable = document.getElementById("kp-table-empty");
+      const pageGroups = table ? Array.from(table.querySelectorAll(".change-page-group")) : [];
+      const priorityFilter = document.getElementById("priority-filter");
+      const typeFilter = document.getElementById("type-filter");
+      const pageMin = document.getElementById("page-min");
+      const pageMax = document.getElementById("page-max");
+      const beforeSearch = document.getElementById("before-search");
+      const afterSearch = document.getElementById("after-search");
+      const conditionChips = document.getElementById("condition-chips");
+      const resultCount = document.getElementById("table-result-count");
+      const clearButton = document.getElementById("clear-table-filters");
+      const sortButtons = document.querySelectorAll("[data-sort-mode]");
+      let sortMode = "page-asc";
+      let searchTimer = 0;
+      const expandedPages = new Set();
+      const reportId = document.body.dataset.reportId || location.pathname;
+      const storageKey = `trpg-diff-expanded:${reportId}`;
+
+      const normalize = (value) => value.normalize("NFKC").toLocaleLowerCase("ja").trim();
+
+      function loadExpandedPages() {
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(storageKey) || "[]");
+          if (Array.isArray(saved)) saved.forEach((page) => expandedPages.add(String(page)));
+        } catch (_error) {
+          // file://環境などでsessionStorageを利用できない場合はメモリ内で保持する。
+        }
+      }
+
+      function saveExpandedPages() {
+        try {
+          sessionStorage.setItem(storageKey, JSON.stringify(Array.from(expandedPages)));
+        } catch (_error) {
+          // 保存できなくても現在のブラウザ操作中はSetで状態を維持する。
+        }
+      }
+
+      function setExpanded(group, expanded) {
+        const page = group.dataset.page;
+        const detailRow = group.querySelector(".detail-row");
+        const buttons = group.querySelectorAll("[data-expand-page]");
+        if (!detailRow) return;
+
+        if (expanded) {
+          const target = detailRow.querySelector("[data-lazy-detail]");
+          const template = detailRow.querySelector("template.page-detail-template");
+          if (target && template && target.dataset.loaded !== "true") {
+            target.replaceChildren(template.content.cloneNode(true));
+            target.dataset.loaded = "true";
+          }
+          expandedPages.add(page);
+        } else {
+          expandedPages.delete(page);
+        }
+        detailRow.hidden = !expanded;
+        buttons.forEach((button) => {
+          button.setAttribute("aria-expanded", String(expanded));
+          const icon = button.querySelector(".expand-icon");
+          if (icon) icon.textContent = expanded ? "▼" : "▶";
+        });
+        saveExpandedPages();
+      }
+
+      function sortPageGroups() {
+        const sorted = [...pageGroups].sort((left, right) => {
+          const leftPage = Number(left.dataset.page);
+          const rightPage = Number(right.dataset.page);
+          const leftRank = Number(left.dataset.priorityRank);
+          const rightRank = Number(right.dataset.priorityRank);
+          if (sortMode === "page-desc") return rightPage - leftPage;
+          if (sortMode === "priority-high") return leftRank - rightRank || leftPage - rightPage;
+          if (sortMode === "priority-low") return rightRank - leftRank || leftPage - rightPage;
+          return leftPage - rightPage;
+        });
+        sorted.forEach((group) => table.insertBefore(group, emptyTable));
+        sortButtons.forEach((button) => button.classList.toggle("active", button.dataset.sortMode === sortMode));
+      }
+
+      function updateConditions(visiblePages) {
+        const labels = [];
+        const sortLabels = {
+          "page-asc": "ページ順 ↑",
+          "page-desc": "ページ順 ↓",
+          "priority-high": "優先度 高い順",
+          "priority-low": "優先度 低い順",
+        };
+        labels.push(sortLabels[sortMode]);
+        if (priorityFilter.value !== "all") labels.push(`優先度: ${priorityFilter.options[priorityFilter.selectedIndex].text}`);
+        if (typeFilter.value !== "all") labels.push(`種別: ${typeFilter.value}`);
+        if (pageMin.value || pageMax.value) labels.push(`ページ: P${pageMin.value || "1"}〜P${pageMax.value || "末尾"}`);
+        if (beforeSearch.value.trim()) labels.push(`変更前: ${beforeSearch.value.trim()}`);
+        if (afterSearch.value.trim()) labels.push(`変更後: ${afterSearch.value.trim()}`);
+        conditionChips.replaceChildren(...labels.map((label) => {
+          const chip = document.createElement("span");
+          chip.className = "condition-chip";
+          chip.textContent = label;
+          return chip;
+        }));
+        resultCount.textContent = `${visiblePages}ページ`;
+      }
+
+      function applyTableConditions() {
+        const priority = priorityFilter.value;
+        const type = typeFilter.value;
+        const minimum = pageMin.value ? Number(pageMin.value) : null;
+        const maximum = pageMax.value ? Number(pageMax.value) : null;
+        const beforeQuery = normalize(beforeSearch.value);
+        const afterQuery = normalize(afterSearch.value);
+        let visiblePages = 0;
+
+        pageGroups.forEach((group) => {
+          const page = Number(group.dataset.page);
+          const types = (group.dataset.types || "").split("|");
+          const matches =
+            (priority === "all" || group.dataset.priority === priority) &&
+            (type === "all" || types.includes(type)) &&
+            (minimum === null || page >= minimum) &&
+            (maximum === null || page <= maximum) &&
+            (!beforeQuery || (group.dataset.beforeSearch || "").includes(beforeQuery)) &&
+            (!afterQuery || (group.dataset.afterSearch || "").includes(afterQuery));
+          group.hidden = !matches;
+          if (matches) visiblePages += 1;
+        });
+        emptyTable.hidden = visiblePages !== 0;
+        sortPageGroups();
+        updateConditions(visiblePages);
+      }
+
+      function scheduleSearch() {
+        window.clearTimeout(searchTimer);
+        searchTimer = window.setTimeout(applyTableConditions, 160);
+      }
+
+      loadExpandedPages();
+      pageGroups.forEach((group) => {
+        if (expandedPages.has(group.dataset.page)) setExpanded(group, true);
+      });
+
+      table?.addEventListener("click", (event) => {
+        const button = event.target.closest("[data-expand-page]");
+        if (!button) return;
+        const group = button.closest(".change-page-group");
+        if (group) setExpanded(group, !expandedPages.has(group.dataset.page));
+      });
+      sortButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          sortMode = button.dataset.sortMode;
+          applyTableConditions();
+        });
+      });
+      [priorityFilter, typeFilter, pageMin, pageMax].forEach((control) => control?.addEventListener("change", applyTableConditions));
+      [beforeSearch, afterSearch].forEach((control) => control?.addEventListener("input", scheduleSearch));
+      clearButton?.addEventListener("click", () => {
+        priorityFilter.value = "all";
+        typeFilter.value = "all";
+        pageMin.value = "";
+        pageMax.value = "";
+        beforeSearch.value = "";
+        afterSearch.value = "";
+        sortMode = "page-asc";
+        applyTableConditions();
+      });
+
+      const pageFilterButtons = document.querySelectorAll("[data-page-filter]");
+      const pageSections = document.querySelectorAll(".page-section[data-changed]");
+      const pageLinks = document.querySelectorAll(".page-link[data-changed]");
+      const pageFilterEmpty = document.getElementById("page-filter-empty");
+      function applyPageFilter(filter) {
+        let visiblePages = 0;
+        pageSections.forEach((section) => {
+          const hidden = filter === "changed" && section.dataset.changed !== "true";
+          section.hidden = hidden;
+          if (!hidden) visiblePages += 1;
+        });
+        pageLinks.forEach((link) => { link.hidden = filter === "changed" && link.dataset.changed !== "true"; });
+        pageFilterButtons.forEach((button) => {
+          const active = button.dataset.pageFilter === filter;
+          button.classList.toggle("active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+        pageFilterEmpty.hidden = visiblePages !== 0;
+      }
+      pageFilterButtons.forEach((button) => button.addEventListener("click", () => applyPageFilter(button.dataset.pageFilter)));
+
+      document.addEventListener("click", (event) => {
+        const link = event.target.closest("[data-page-jump]");
+        if (!link || !link.hash) return;
+        const target = document.getElementById(link.hash.slice(1));
+        if (target?.matches("details.page-section")) target.open = true;
+      });
+
+      applyTableConditions();
+    })();
+  </script>
+</body>
+</html>
